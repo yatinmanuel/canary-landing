@@ -6,8 +6,8 @@ import type { Metadata } from "next";
 export const site = {
   name: "Canary",
   company: "Canary Inc.",
-  email: "support@halvex.net",
-  url: (process.env.NEXT_PUBLIC_SITE_URL ?? "https://canary.halvex.net").replace(/\/$/, ""),
+  email: "hello@canarytelematics.com",
+  url: (process.env.NEXT_PUBLIC_SITE_URL ?? "https://getcanary.co").replace(/\/$/, ""),
   title: "Canary | Every vehicle, on the record",
   description:
     "Canary tells you how your car is being driven and treated, the moment it happens. Built for rental hosts, fleets & owners.",

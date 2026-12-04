@@ -6,12 +6,12 @@ const founders = ["Yatin Jason Manuel", "Byron Millet", "Anish Porika"];
    Canary does about it, and why it matters, read at essay measure. */
 export function Vision() {
   return (
-    <section id="vision" className="bg-background-alt py-28 lg:py-40">
+    <section id="vision" className="bg-background py-24 lg:py-32">
       <div className={container}>
         <article className="mx-auto max-w-[680px]">
-          <h2 className="text-[clamp(2.25rem,4vw,3.25rem)] font-medium leading-[1.05] tracking-[-0.025em] text-foreground">
+          <h1 className="text-[clamp(2.5rem,5vw,4rem)] font-medium leading-[1.05] tracking-[-0.025em] text-foreground">
             Our vision
-          </h2>
+          </h1>
 
           <div className="mt-10 space-y-7 text-pretty text-[clamp(1.1rem,1.4vw,1.3rem)] leading-[1.6] tracking-[-0.005em] text-foreground/85">
             <p>

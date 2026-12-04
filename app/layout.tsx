@@ -5,6 +5,8 @@ import "./globals.css";
 import { ThemeProvider } from "@/components/theme-provider";
 import BasicHeader from "@/components/basic/header";
 import Footer from "@/components/footer";
+import { Analytics } from "@/components/analytics/posthog";
+import { WaitlistProvider } from "@/components/waitlist/waitlist";
 import { pageMetadata, site } from "@/lib/site";
 
 export const metadata: Metadata = {
@@ -31,15 +33,18 @@ export default function RootLayout({
         <ThemeProvider attribute="class" defaultTheme="dark" enableSystem={false} disableTransitionOnChange>
           <a
             href="#main"
-            className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:rounded-full focus:bg-[#0c0a09] focus:px-4 focus:py-2 focus:text-[14px] focus:text-white"
+            className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:rounded-full focus:bg-ghost focus:px-4 focus:py-2 focus:text-[14px] focus:text-white"
           >
             Skip to content
           </a>
+          <WaitlistProvider>
           <BasicHeader />
           <main id="main" className="flex-grow">
             {children}
           </main>
           <Footer />
+          </WaitlistProvider>
+          <Analytics />
         </ThemeProvider>
       </body>
     </html>

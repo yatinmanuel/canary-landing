@@ -129,3 +129,14 @@ dist
 .yarn/install-state.gz
 .pnp.*
 .gstack/
+
+# Copied from node_modules on install (package.json postinstall)
+/public/maplibre/
+
+# BMW iDrive model: local only until licensing is settled
+public/models/
+
+# Local design screenshots and tool state
+/*.png
+.hallmark/
+.claude/

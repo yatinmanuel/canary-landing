@@ -28,7 +28,7 @@ const sections: LegalSection[] = [
     title: "Information we collect",
     body: (
       <>
-        <p>We keep this deliberately small. The site has no accounts, forms, ads or analytics trackers.</p>
+        <p>We keep this deliberately small. The site has no accounts, ads or advertising trackers.</p>
         <ul>
           <li>
             <strong className="font-medium text-foreground">Emails you send us.</strong> If you
@@ -39,6 +39,13 @@ const sections: LegalSection[] = [
             <strong className="font-medium text-foreground">Standard server logs.</strong> Our
             hosting provider automatically records basic request data such as IP address,
             browser type and pages requested, to deliver the site and keep it secure.
+          </li>
+          <li>
+            <strong className="font-medium text-foreground">Cookieless analytics.</strong> We use
+            PostHog to count page views and clicks on links and buttons, so we know which parts
+            of the site are useful. It stores nothing on your device (no cookies), doesn&apos;t
+            record your screen or what you type, doesn&apos;t keep your IP address and can&apos;t
+            recognise you on a later visit. It honours your browser&apos;s Do Not Track setting.
           </li>
           <li>
             <strong className="font-medium text-foreground">Theme preference.</strong> Your
@@ -123,7 +130,7 @@ export default function PrivacyPage() {
   return (
     <LegalPage
       title="Privacy Policy"
-      updated="October 23, 2026"
+      updated="November 19, 2026"
       intro={
         <p>
           {site.company} (“Canary,” “we”) runs this website. This

@@ -1,13 +1,13 @@
 import Image from "next/image";
 
+import { WaitlistButton } from "@/components/waitlist/waitlist";
 import { ContactLink } from "@/components/basic/contact-link";
-import { BrandStrip } from "@/components/basic/brands";
 import { container } from "@/components/basic/primitives";
 
 
 export function BasicHero() {
   return (
-    <section className="relative isolate flex min-h-svh flex-col overflow-hidden bg-[#0c0a09] text-white">
+    <section className="relative isolate flex min-h-svh flex-col overflow-hidden bg-ghost text-white">
       {/* 3840x2160, Senang Design via Unsplash (free for commercial use, no
           attribution required). The car sits small
           and right of centre, and the left half — valley and cloud — is the bed
@@ -31,11 +31,11 @@ export function BasicHero() {
           header and the bottom strip. */}
       <div
         aria-hidden
-        className="absolute inset-0 bg-[linear-gradient(90deg,rgba(12,10,9,0.72)_0%,rgba(12,10,9,0.5)_52%,rgba(12,10,9,0.15)_85%,rgba(12,10,9,0.05)_100%)]"
+        className="absolute inset-0 bg-[linear-gradient(90deg,rgb(var(--scrim)/0.72)_0%,rgb(var(--scrim)/0.5)_52%,rgb(var(--scrim)/0.15)_85%,rgb(var(--scrim)/0.05)_100%)]"
       />
       <div
         aria-hidden
-        className="absolute inset-0 bg-[linear-gradient(180deg,rgba(12,10,9,0.45)_0%,rgba(12,10,9,0.05)_35%,rgba(12,10,9,0.6)_100%)]"
+        className="absolute inset-0 bg-[linear-gradient(180deg,rgb(var(--scrim)/0.45)_0%,rgb(var(--scrim)/0.05)_35%,rgb(var(--scrim)/0.6)_100%)]"
       />
 
       <div className="relative z-10 flex flex-1 flex-col justify-center pb-20 pt-32">
@@ -49,7 +49,7 @@ export function BasicHero() {
               <h1 className="text-[clamp(2.75rem,4.7vw,4.5rem)] font-normal leading-[1.0] tracking-[0.005em] text-white">
                 Every vehicle,
                 <br />
-                <span className="font-medium">on the record.</span>
+                <span className="font-medium">on the record</span>
               </h1>
               {/* Hard-broken so both lines land at a chosen
                   length — but only once there is room for it; on a phone the
@@ -60,16 +60,11 @@ export function BasicHero() {
               </p>
             </div>
 
-            <div className="flex items-center">
+            <div className="flex flex-wrap items-center gap-3">
+              <WaitlistButton from="hero" />
               <ContactLink tone="onDark" label="Get in touch" />
             </div>
           </div>
-        </div>
-      </div>
-
-      <div className="relative z-10 pb-10 pt-6">
-        <div className={container}>
-          <BrandStrip />
         </div>
       </div>
     </section>

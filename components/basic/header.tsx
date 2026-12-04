@@ -4,12 +4,21 @@ import { useEffect, useState, useSyncExternalStore } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useTheme } from "next-themes";
-import { Moon, Sun } from "lucide-react";
+import { Menu, Moon, Sun, X } from "lucide-react";
 
-import { CanaryWordmarkText } from "@/components/branding/canary-wordmark-text";
-import { Canary } from "@/components/ui/icons";
-import { ContactLink } from "@/components/basic/contact-link";
+import { Lockup } from "@/components/branding/lockup";
+import { mailto } from "@/lib/site";
 import { container } from "@/components/basic/primitives";
+import { WaitlistButton } from "@/components/waitlist/waitlist";
+
+const LINKS = [
+  { title: "Replay", href: "/#replay" },
+  { title: "How it works", href: "/#how" },
+  { title: "What it catches", href: "/#events" },
+  { title: "Who it\u2019s for", href: "/#who" },
+  { title: "FAQ", href: "/#faq" },
+  { title: "Vision", href: "/vision" },
+];
 
 
 function ThemeToggle({ className }: { className: string }) {
@@ -20,14 +29,16 @@ function ThemeToggle({ className }: { className: string }) {
     () => true,
     () => false,
   );
-  const dark = resolvedTheme === "dark";
+  // Until mounted the theme is unknown; treat it as dark (the default) so the
+  // server and first client render agree.
+  const dark = !mounted || resolvedTheme === "dark";
 
   return (
     <button
       type="button"
       onClick={() => setTheme(dark ? "light" : "dark")}
       aria-label={dark ? "Switch to light mode" : "Switch to dark mode"}
-      className={`grid h-9 w-9 place-items-center rounded-full transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary ${className}`}
+      className={`grid h-9 w-9 place-items-center rounded-[10px] transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary ${className}`}
     >
       {/* resolvedTheme is unknown on the server; render the icon after mount so
           it can’t hydrate wrong. */}
@@ -42,6 +53,7 @@ function ThemeToggle({ className }: { className: string }) {
 export default function BasicHeader() {
   const isHome = usePathname() === "/";
   const [pastHero, setPastHero] = useState(false);
+  const [menu, setMenu] = useState(false);
 
   useEffect(() => {
     if (!isHome) return;
@@ -55,7 +67,7 @@ export default function BasicHeader() {
     };
   }, [isHome]);
 
-  const overHero = isHome && !pastHero;
+  const overHero = isHome && !pastHero && !menu;
   const fill = overHero ? "fill-white" : "fill-primary";
   const muted = overHero ? "text-white/85 hover:text-white" : "text-muted-foreground hover:text-foreground";
 
@@ -64,28 +76,59 @@ export default function BasicHeader() {
       className={`${isHome ? "fixed" : "sticky"} inset-x-0 top-0 z-50 transition-[background-color,border-color] duration-200 ${
         overHero
           ? "border-b border-transparent bg-transparent"
-          : "border-b border-border bg-background/85 backdrop-blur-md"
+          : "border-b border-border bg-background"
       }`}
     >
-      <div className={`${container} flex items-center justify-between py-4`}>
+      <div className={`${container} relative flex items-center justify-between py-4`}>
         <Link
           href="/"
           aria-label="Canary home"
-          className="flex shrink-0 items-center gap-[7px] rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-4 focus-visible:ring-offset-transparent"
+          className="flex shrink-0 items-center rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-4 focus-visible:ring-offset-transparent"
         >
-          <Canary aria-hidden style={{ height: 21 }} className={`w-auto shrink-0 ${fill}`} />
-          <CanaryWordmarkText aria-hidden style={{ height: 16 }} className={`w-auto shrink-0 ${fill}`} />
+          <Lockup textHeight={16} fill={fill} />
         </Link>
+
+        <nav aria-label="Sections" className="absolute left-1/2 top-1/2 hidden -translate-x-1/2 -translate-y-1/2 items-center gap-7 lg:flex">
+          {LINKS.map((l) => (
+            <Link key={l.href} href={l.href} className={`rounded-sm text-[13.5px] transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary ${muted}`}>
+              {l.title}
+            </Link>
+          ))}
+        </nav>
 
         <div className="flex items-center gap-2 sm:gap-3">
           <ThemeToggle className={muted} />
-          <ContactLink
-            tone={overHero ? "onDark" : "onLight"}
-            label="Get in touch"
-            className="!h-9 !px-4 !text-[13px]"
-          />
+          {/* One button in the navbar; contact is a quiet text link. */}
+          <a href={mailto("Canary")} className={`hidden rounded-sm text-[13.5px] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary sm:inline ${muted}`}>
+            Get in touch
+          </a>
+          <WaitlistButton from="header" className="!h-9 !px-4 !text-[13px]">Join the waitlist</WaitlistButton>
+          <button
+            type="button"
+            onClick={() => setMenu(!menu)}
+            aria-expanded={menu}
+            aria-controls="mobile-menu"
+            aria-label={menu ? "Close menu" : "Open menu"}
+            className={`grid h-9 w-9 place-items-center rounded-[10px] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary lg:hidden ${muted}`}
+          >
+            {menu ? <X aria-hidden className="h-4 w-4" /> : <Menu aria-hidden className="h-4 w-4" />}
+          </button>
         </div>
       </div>
+
+      {menu && (
+        <nav id="mobile-menu" aria-label="Sections" className={`${container} pb-5 lg:hidden`}>
+          <ul className="border-t border-border">
+            {LINKS.map((l) => (
+              <li key={l.href} className="border-b border-border">
+                <Link href={l.href} onClick={() => setMenu(false)} className="flex py-4 text-[17px] font-medium text-foreground">
+                  {l.title}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </nav>
+      )}
     </header>
   );
 }
