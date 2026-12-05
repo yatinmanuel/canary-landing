@@ -48,16 +48,25 @@ function ThemeToggle({ className }: { className: string }) {
 }
 
 /* Always pinned to the top. On the home page it starts transparent over the
-   dark hero with a white lockup, and turns solid once the hero has scrolled
-   away; on every other page it is solid from the start. */
+   dark hero with a white lockup. As soon as the page scrolls it takes a dark
+   frosted fill (still white), so nothing in the hero slides under bare text,
+   and once the hero has gone it switches to the theme's solid fill. On every
+   other page it is solid from the start.
+
+   Phones: the theme toggle moves into the menu so the logo, the waitlist
+   button and a 44px menu button fit at 360px without squeezing. */
 export default function BasicHeader() {
   const isHome = usePathname() === "/";
   const [pastHero, setPastHero] = useState(false);
   const [menu, setMenu] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
 
   useEffect(() => {
     if (!isHome) return;
-    const onScroll = () => setPastHero(window.scrollY > window.innerHeight - 80);
+    const onScroll = () => {
+      setScrolled(window.scrollY > 8);
+      setPastHero(window.scrollY > window.innerHeight - 80);
+    };
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     window.addEventListener("resize", onScroll);
@@ -75,15 +84,17 @@ export default function BasicHeader() {
     <header
       className={`${isHome ? "fixed" : "sticky"} inset-x-0 top-0 z-50 transition-[background-color,border-color] duration-200 ${
         overHero
-          ? "border-b border-transparent bg-transparent"
+          ? scrolled
+            ? "border-b border-white/10 bg-[#0c0a09]/70 backdrop-blur-md"
+            : "border-b border-transparent bg-transparent"
           : "border-b border-border bg-background"
       }`}
     >
-      <div className={`${container} relative flex items-center justify-between py-4`}>
+      <div className={`${container} relative flex items-center justify-between py-3 sm:py-4`}>
         <Link
           href="/"
           aria-label="Canary home"
-          className="flex shrink-0 items-center rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-4 focus-visible:ring-offset-transparent"
+          className="-my-3 flex shrink-0 items-center rounded-sm py-3 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-4 focus-visible:ring-offset-transparent"
         >
           <Lockup textHeight={16} fill={fill} />
         </Link>
@@ -96,20 +107,20 @@ export default function BasicHeader() {
           ))}
         </nav>
 
-        <div className="flex items-center gap-2 sm:gap-3">
-          <ThemeToggle className={muted} />
+        <div className="flex items-center gap-1 sm:gap-3">
+          <ThemeToggle className={`max-sm:hidden ${muted}`} />
           {/* One button in the navbar; contact is a quiet text link. */}
           <a href={mailto("Canary")} className={`hidden rounded-sm text-[13.5px] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary sm:inline ${muted}`}>
             Get in touch
           </a>
-          <WaitlistButton from="header" className="!h-9 !px-4 !text-[13px]">Join the waitlist</WaitlistButton>
+          <WaitlistButton from="header" className="!h-11 !px-4 !text-[13px] sm:!h-9">Join the waitlist</WaitlistButton>
           <button
             type="button"
             onClick={() => setMenu(!menu)}
             aria-expanded={menu}
             aria-controls="mobile-menu"
             aria-label={menu ? "Close menu" : "Open menu"}
-            className={`grid h-9 w-9 place-items-center rounded-[10px] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary lg:hidden ${muted}`}
+            className={`grid h-11 w-11 shrink-0 place-items-center rounded-[10px] transition-colors sm:h-9 sm:w-9 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary lg:hidden ${muted}`}
           >
             {menu ? <X aria-hidden className="h-4 w-4" /> : <Menu aria-hidden className="h-4 w-4" />}
           </button>
@@ -126,6 +137,10 @@ export default function BasicHeader() {
                 </Link>
               </li>
             ))}
+            <li className="flex items-center justify-between border-b border-border py-1 sm:hidden">
+              <span className="text-[17px] font-medium text-foreground">Theme</span>
+              <ThemeToggle className="!h-11 !w-11 text-foreground" />
+            </li>
           </ul>
         </nav>
       )}
