@@ -10,6 +10,11 @@ const api = async (method, path, body) => {
   const r = await fetch("https://api.resend.com" + path, { method, headers: { Authorization: `Bearer ${key}`, "Content-Type": "application/json" }, body: body && JSON.stringify(body) })
   return { ok: r.ok, status: r.status, json: await r.json().catch(() => ({})) }
 }
+const who = await api("GET", "/segments")
+if (who.status === 401 || who.status === 403) {
+  console.error(`Resend refused the key (${who.json.message ?? who.status}). Use a Full access key: the site creates contacts, not just emails.`)
+  process.exit(1)
+}
 for (const [k, fallback] of [["organization", "your fleet"], ["fleet_size", "Not given"]]) {
   const r = await api("POST", "/contact-properties", { key: k, type: "string", fallback_value: fallback })
   console.log(`property ${k}:`, r.ok ? "created" : `${r.status} ${r.json.message ?? ""} (fine if it already exists)`)
