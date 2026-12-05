@@ -17,7 +17,8 @@ export function BasicHero() {
         src="/hero-road.jpg"
         alt=""
         fill
-        priority
+        preload
+        fetchPriority="high"
         sizes="100vw"
         /* Native 16:9, so a desktop viewport is essentially the whole frame.
            A portrait viewport crops hard sideways, and a centred crop leaves

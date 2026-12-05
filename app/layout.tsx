@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import React from "react";
+import { preload } from "react-dom";
 
 import "./globals.css";
 import { ThemeProvider } from "@/components/theme-provider";
@@ -26,8 +27,12 @@ export const viewport: Viewport = {
 export default function RootLayout({
   children,
 }: { children: React.ReactNode }) {
+  // The two cuts nearly every line of text uses (body 400, headings 500), so
+  // text paints in the real face with no swap shift.
+  preload("/fonts/NeueHaasDisplayRoman.woff2", { as: "font", type: "font/woff2", crossOrigin: "anonymous" });
+  preload("/fonts/NeueHaasDisplayMedium.woff2", { as: "font", type: "font/woff2", crossOrigin: "anonymous" });
   return (
-    <html lang="en" suppressHydrationWarning>
+    <html lang="en" suppressHydrationWarning data-scroll-behavior="smooth">
       <body className="relative flex min-h-screen flex-col bg-background">
         {/* Dark by default; the header toggle switches to light. */}
         <ThemeProvider attribute="class" defaultTheme="dark" enableSystem={false} disableTransitionOnChange>

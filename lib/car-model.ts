@@ -76,6 +76,9 @@ export function loadCar(): Promise<GLTF> {
       ])
       const loader = new GLTFLoader()
       loader.setMeshoptDecoder(MeshoptDecoder)
+      // Every scene draws the car with its own x-ray shader, so the file's
+      // textures (8 PNGs, about 1.4 MB) are never shown: skip decoding them.
+      loader.register(() => ({ name: "canary_skip_textures", loadTexture: () => Promise.resolve(null as unknown as THREE.Texture) }))
       const gltf = await loader.loadAsync("/models/car.glb")
       mergeByRig(gltf.scene)
       return gltf

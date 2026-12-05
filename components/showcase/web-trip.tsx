@@ -58,28 +58,28 @@ export function WebTrip({ r, playing, rate, onToggle, onStep, onSeek, onRate, on
       {/* Sidebar, collapsible="icon", collapsed */}
       <aside className="flex w-[64px] shrink-0 flex-col items-center gap-2 py-4">
         <span className="flex h-9 items-center"><Canary className="h-[22px] w-auto fill-[#ff0049]" /></span>
-        <span className="mt-1 flex size-9 items-center justify-center rounded-[10px] border border-white/10 bg-white/[0.06] text-[11px] font-bold">EF</span>
-        <span className="flex size-9 items-center justify-center rounded-[10px] text-[#a6a29c]"><SearchIcon className="size-[18px]" /></span>
+        <span className="cursor-pointer mt-1 flex size-9 items-center justify-center rounded-[10px] border border-white/10 bg-white/[0.06] text-[11px] font-bold">EF</span>
+        <span className="cursor-pointer flex size-9 items-center justify-center rounded-[10px] text-[#a6a29c]"><SearchIcon className="size-[18px]" /></span>
         <span className="my-1 h-px w-6 bg-white/10" />
         {NAV.map((Icon, k) => (
-          <span key={k} className={`flex size-9 items-center justify-center rounded-[10px] ${k === 1 ? "bg-[#221f1d] text-[#f5f4f2] shadow-[inset_0_0_0_1px_rgba(255,255,255,0.06)]" : "text-[#a6a29c]"}`}><Icon className="size-[18px]" /></span>
+          <span key={k} className={`cursor-pointer flex size-9 items-center justify-center rounded-[10px] ${k === 1 ? "bg-[#221f1d] text-[#f5f4f2] shadow-[inset_0_0_0_1px_rgba(255,255,255,0.06)]" : "text-[#a6a29c]"}`}><Icon className="size-[18px]" /></span>
         ))}
-        <span className="mt-auto flex size-9 items-center justify-center rounded-full bg-[#221f1d] text-[11px] font-medium">AR</span>
+        <span className="cursor-pointer mt-auto flex size-9 items-center justify-center rounded-full bg-[#221f1d] text-[11px] font-medium">AR</span>
       </aside>
 
       {/* SidebarInset */}
       <main className="relative my-2 mr-2 flex flex-1 flex-col overflow-hidden rounded-[18px] border border-white/[0.06] bg-[#171412]">
         <header className="flex h-14 shrink-0 items-center justify-between border-b border-white/[0.06] px-5">
           <div className="flex items-center gap-2 text-[14px]">
-            <PanelLeftIcon className="size-4 text-[#a6a29c]" />
+            <PanelLeftIcon className="size-4 cursor-pointer text-[#a6a29c]" />
             <span className="mx-2 h-4 w-px bg-white/10" />
-            <span className="text-[#a6a29c]">Fleet</span><ChevronRightIcon className="size-3.5 text-[#6f6a64]" />
-            <span className="text-[#a6a29c]">Example car</span><ChevronRightIcon className="size-3.5 text-[#6f6a64]" />
+            <span className="cursor-pointer text-[#a6a29c]">Fleet</span><ChevronRightIcon className="size-3.5 text-[#6f6a64]" />
+            <span className="cursor-pointer text-[#a6a29c]">Example car</span><ChevronRightIcon className="size-3.5 text-[#6f6a64]" />
             <span className="font-medium">Trip report</span>
           </div>
           <div className="flex items-center gap-2">
-            <span className="flex h-8 items-center gap-2 rounded-[10px] border border-white/10 px-3 text-[13px]"><Share2Icon className="size-3.5" />Share</span>
-            <span className="flex size-8 items-center justify-center text-[#a6a29c]"><SunIcon className="size-4" /></span>
+            <span className="cursor-pointer flex h-8 items-center gap-2 rounded-[10px] border border-white/10 px-3 text-[13px]"><Share2Icon className="size-3.5" />Share</span>
+            <span className="cursor-pointer flex size-8 items-center justify-center text-[#a6a29c]"><SunIcon className="size-4" /></span>
           </div>
         </header>
 
@@ -131,9 +131,9 @@ export function WebTrip({ r, playing, rate, onToggle, onStep, onSeek, onRate, on
                 )}
               </div>
               <div className="absolute right-4 top-4 flex flex-col overflow-hidden rounded-xl border border-white/10 bg-[#171412]/80 backdrop-blur-md">
-                <span className="flex size-8 items-center justify-center"><PlusIcon className="size-4" /></span>
+                <span className="cursor-pointer flex size-8 items-center justify-center"><PlusIcon className="size-4" /></span>
                 <span className="h-px bg-white/10" />
-                <span className="flex size-8 items-center justify-center"><MinusIcon className="size-4" /></span>
+                <span className="cursor-pointer flex size-8 items-center justify-center"><MinusIcon className="size-4" /></span>
               </div>
             </div>
 

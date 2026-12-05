@@ -10,7 +10,7 @@ import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/
 import { REDROCK, MULHOLLAND, TONE } from "@/lib/route"
 import { cn } from "@/lib/utils"
 import { mailto } from "@/lib/site"
-import { useInView } from "@/lib/use-in-view"
+import { useInView, useNear } from "@/lib/use-in-view"
 
 /* The rest of the home page. Claims stay inside what is true today
    (PRODUCT.md): alerts within seconds, readings from the car, nothing
@@ -19,7 +19,6 @@ import { useInView } from "@/lib/use-in-view"
 
 const heading = "text-balance text-[clamp(2.25rem,4vw,3.5rem)] font-medium leading-[1.02] tracking-[-0.03em] text-foreground"
 const lede = "max-w-[600px] text-pretty text-[17px] leading-[1.6] text-muted-foreground"
-const glass = "rounded-[20px] border border-border bg-card"
 
 /* ── What it catches ──────────────────────────────────────────────────── */
 
@@ -190,6 +189,8 @@ export function Events() {
   const [tracks, setTracks] = useState<Record<string, Track>>({})
   const box = useRef<HTMLElement>(null)
   const inView = useInView(box, 0.3)
+  // Clips and their posters (about 5 MB together) load only once the section is close.
+  const near = useNear(box, "800px")
   const reduced = useReducedMotion()
   const vids = useRef<Record<string, HTMLVideoElement | null>>({})
   const tabs = useRef<(HTMLButtonElement | null)[]>([])
@@ -339,9 +340,9 @@ export function Events() {
                   <video key={e.kind} ref={(el) => { vids.current[e.kind] = el }}
                     className={cn("ev-video absolute inset-0 h-full w-full object-cover transition-opacity ease-out motion-reduce:transition-none", e.kind === sel.kind ? "opacity-100" : "opacity-0")}
                     style={{ transitionDuration: `${FADE}ms` }}
-                    src={`/events/${e.kind}.mp4`} poster={`/events/${e.kind}${reduced ? "-still" : ""}.jpg`}
+                    src={near ? `/events/${e.kind}.mp4` : undefined} poster={near && (e.kind === sel.kind || e.kind === nextKind) ? `/events/${e.kind}${reduced ? "-still" : ""}.jpg` : undefined}
                     muted playsInline loop disablePictureInPicture disableRemotePlayback controls={false}
-                    preload={e.kind === sel.kind || e.kind === nextKind ? "auto" : "metadata"}
+                    preload={!near ? "none" : e.kind === sel.kind || e.kind === nextKind ? "auto" : "none"}
                     aria-hidden tabIndex={-1} />
                 ))}
                 {!clip && (inView || !auto) && <div key={sel.kind} className="canary-fade-in absolute inset-0 bg-background"><EventChart kind={sel.kind} /></div>}
@@ -383,7 +384,7 @@ export function Events() {
               {clip ? (
                 <p className="mt-5 text-[16px] leading-[1.45] text-muted-foreground">
                   <span className="group-data-[raised=1]/rule:hidden">Watching the readings.</span>
-                  <span className="hidden text-foreground group-data-[raised=1]/rule:inline">The rule matched, so the drive is marked <span className="font-medium text-primary">{sel.title}</span>.</span>
+                  <span className="hidden text-foreground group-data-[raised=1]/rule:inline">The rule matched, so the drive is marked <span className="font-medium text-primary-ink">{sel.title}</span>.</span>
                 </p>
               ) : (
                 <p className="mt-5 text-[16px] leading-[1.45] text-muted-foreground">No clip yet; the chart shows an example drive.</p>
@@ -427,7 +428,7 @@ export function WhoItsFor() {
               <li key={x.key} className="relative border-b border-border">
                 <button type="button" aria-expanded={n === i} onClick={() => { setI(n); setAuto(false) }}
                   className={cn("relative flex w-full items-baseline gap-5 py-5 text-left transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary",
-                    n === i ? "text-foreground" : "text-muted-foreground/60 hover:text-foreground")}>
+                    n === i ? "text-foreground" : "text-faint hover:text-foreground")}>
                   <span className="w-6 text-[13px] tabular-nums text-muted-foreground">0{n + 1}</span>
                   <span className="text-[clamp(1.5rem,2.4vw,2.1rem)] font-medium leading-[1.05] tracking-[-0.025em]">{x.tab}</span>
                 </button>
@@ -448,7 +449,7 @@ export function WhoItsFor() {
           </ul>
           <div className="relative lg:sticky lg:top-28 lg:self-start">
             <div aria-hidden className="pointer-events-none absolute -inset-10 [background:radial-gradient(50%_50%_at_50%_50%,rgba(255,0,73,0.14),transparent_70%)]" />
-            <div className="relative overflow-hidden rounded-[18px] border border-white/10 bg-[#0c0a09] shadow-[0_40px_120px_-40px_rgba(0,0,0,0.8)]">
+            <div className="relative overflow-hidden rounded-[18px] border border-white/10 bg-[#0c0a09] shadow-shot">
               <Image src="/product/dashboard-home.webp" alt="Canary home dashboard for a fleet of four cars around Los Angeles"
                 width={2400} height={1686} sizes="(min-width: 1024px) 700px, 100vw" className="h-auto w-full" />
             </div>

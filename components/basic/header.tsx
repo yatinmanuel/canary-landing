@@ -8,7 +8,6 @@ import { Menu, Moon, Sun, X } from "lucide-react";
 
 import { Lockup } from "@/components/branding/lockup";
 import { mailto } from "@/lib/site";
-import { container } from "@/components/basic/primitives";
 import { WaitlistButton } from "@/components/waitlist/waitlist";
 
 const LINKS = [
@@ -19,6 +18,8 @@ const LINKS = [
   { title: "FAQ", href: "/#faq" },
   { title: "Vision", href: "/vision" },
 ];
+// The bar carries the page's own sections; Vision and contact live in the menu and the footer.
+const BAR = LINKS.filter((l) => l.href.startsWith("/#"));
 
 
 function ThemeToggle({ className }: { className: string }) {
@@ -53,7 +54,7 @@ function ThemeToggle({ className }: { className: string }) {
    and once the hero has gone it switches to the theme's solid fill. On every
    other page it is solid from the start.
 
-   Phones: the theme toggle moves into the menu so the logo, the waitlist
+   Desktop: logo, the page's sections, then the theme toggle and the one button. Phones: the theme toggle moves into the menu so the logo, the waitlist
    button and a 44px menu button fit at 360px without squeezing. */
 export default function BasicHeader() {
   const isHome = usePathname() === "/";
@@ -90,29 +91,26 @@ export default function BasicHeader() {
           : "border-b border-border bg-background"
       }`}
     >
-      <div className={`${container} relative flex items-center justify-between py-3 sm:py-4`}>
+      {/* Side offsets as on warp.co: 16px, 32px from 1024px, and the row capped at 1230px so wide screens centre it. Three columns: the nav sits in the middle as a real grid item, so it can never run into the logo or the actions. */}
+      <div className="mx-auto grid w-full max-w-[1294px] grid-cols-[1fr_auto] items-center gap-4 px-4 py-3 sm:py-4 lg:grid-cols-[1fr_auto_1fr] lg:px-8">
         <Link
           href="/"
           aria-label="Canary home"
-          className="-my-3 flex shrink-0 items-center rounded-sm py-3 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-4 focus-visible:ring-offset-transparent"
+          className="-my-3 flex shrink-0 items-center justify-self-start rounded-sm py-3 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-4 focus-visible:ring-offset-transparent"
         >
           <Lockup textHeight={16} fill={fill} />
         </Link>
 
-        <nav aria-label="Sections" className="absolute left-1/2 top-1/2 hidden -translate-x-1/2 -translate-y-1/2 items-center gap-7 lg:flex">
-          {LINKS.map((l) => (
-            <Link key={l.href} href={l.href} className={`rounded-sm text-[13.5px] transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary ${muted}`}>
+        <nav aria-label="Sections" className="hidden items-center gap-7 lg:flex">
+          {BAR.map((l) => (
+            <Link key={l.href} href={l.href} className={`rounded-sm text-[14px] transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary ${muted}`}>
               {l.title}
             </Link>
           ))}
         </nav>
 
-        <div className="flex items-center gap-1 sm:gap-3">
+        <div className="flex items-center justify-self-end gap-1 sm:gap-2">
           <ThemeToggle className={`max-sm:hidden ${muted}`} />
-          {/* One button in the navbar; contact is a quiet text link. */}
-          <a href={mailto("Canary")} className={`hidden rounded-sm text-[13.5px] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary sm:inline ${muted}`}>
-            Get in touch
-          </a>
           <WaitlistButton from="header" className="!h-11 !px-4 !text-[13px] sm:!h-9">Join the waitlist</WaitlistButton>
           <button
             type="button"
@@ -128,7 +126,7 @@ export default function BasicHeader() {
       </div>
 
       {menu && (
-        <nav id="mobile-menu" aria-label="Sections" className={`${container} pb-5 lg:hidden`}>
+        <nav id="mobile-menu" aria-label="Sections" className="mx-auto w-full max-w-[1294px] px-4 pb-5 lg:hidden">
           <ul className="border-t border-border">
             {LINKS.map((l) => (
               <li key={l.href} className="border-b border-border">
@@ -137,6 +135,11 @@ export default function BasicHeader() {
                 </Link>
               </li>
             ))}
+            <li className="border-b border-border">
+              <a href={mailto("Canary")} onClick={() => setMenu(false)} className="flex py-4 text-[17px] font-medium text-foreground">
+                Get in touch
+              </a>
+            </li>
             <li className="flex items-center justify-between border-b border-border py-1 sm:hidden">
               <span className="text-[17px] font-medium text-foreground">Theme</span>
               <ThemeToggle className="!h-11 !w-11 text-foreground" />

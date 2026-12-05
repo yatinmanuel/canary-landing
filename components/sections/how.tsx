@@ -2,13 +2,20 @@
 
 import { useEffect, useRef, useState } from "react"
 import dynamic from "next/dynamic"
+import { useTheme } from "next-themes"
 
 import { container } from "@/components/basic/primitives"
 import { useInView } from "@/lib/use-in-view"
 import type { Spot } from "@/components/sections/car-3d"
 
-// three.js only loads once the section is near the screen.
-const Car3D = dynamic(() => import("@/components/sections/car-3d").then((m) => m.Car3D), { ssr: false })
+const loadCar3D = () => import("@/components/sections/car-3d")
+const Car3D = dynamic(() => loadCar3D().then((m) => m.Car3D), { ssr: false })
+// The car's code and model start loading the moment this file runs in the browser,
+// before the page has finished starting up, so the car is ready before anyone scrolls here.
+if (typeof window !== "undefined") {
+  void loadCar3D()
+  void import("@/lib/car-model").then((m) => m.loadCar())
+}
 
 /* Where each module sits in the 3D car: u rear (0) to nose (1), w across with
    the driver's side positive, h floor (0) to roof (1). Same order as MODULES. */
@@ -276,10 +283,10 @@ export function HowItWorks() {
   // Pulses only run while this section is on screen.
   const still = reduced || !inView
   const [ready, setReady] = useState(false)
+  // The car is drawn in the theme's colours (light lines on dark, dark lines on light), so it redraws when the theme changes.
+  const { resolvedTheme } = useTheme()
   const [failed, setFailed] = useState(false)
   const [wide, setWide] = useState(true)
-  // Start loading the car as soon as the page loads, so it's ready before anyone scrolls here.
-  useEffect(() => { void import("@/lib/car-model").then((m) => m.loadCar()) }, [])
   useEffect(() => {
     const mq = window.matchMedia("(min-width: 1024px)")
     const on = () => setWide(mq.matches)
@@ -327,8 +334,16 @@ export function HowItWorks() {
             </div>
           ) : (
             <div className="relative aspect-[4/3] overflow-hidden rounded-xl bg-background sm:aspect-[16/9] lg:aspect-[1.9/1]">
-              {!ready && <div className="absolute inset-0 grid place-items-center text-[13px] text-muted-foreground">Loading the car</div>}
-              <Car3D spots={spots} active={active} setActive={setActive} still={still} labels={wide} inset={inset} onFail={() => setFailed(true)} onReady={() => setReady(true)} />
+              {/* A still of the car's opening frame shows at once; the live 3D fades in over it when ready. */}
+              {(["light", "dark"] as const).map((t) => (
+                <picture key={t} className={`car-still-${t}`}>
+                  <source media="(min-width: 1024px)" srcSet={`/media/car-still-19-${t}.webp`} />
+                  <source media="(min-width: 640px)" srcSet={`/media/car-still-169-${t}.webp`} />
+                  {/* Lazy, so the other theme's still (hidden) is never fetched. */}
+                  <img src={`/media/car-still-43-${t}.webp`} alt="" aria-hidden loading="lazy" decoding="async" className={`pointer-events-none absolute inset-0 h-full w-full object-cover transition-opacity duration-500 ${ready ? "opacity-0" : "opacity-100"}`} />
+                </picture>
+              ))}
+              <Car3D key={resolvedTheme ?? "dark"} spots={spots} active={active} setActive={setActive} still={still} labels={wide} inset={inset} onFail={() => setFailed(true)} onReady={() => setReady(true)} />
               <p className="pointer-events-none absolute left-4 top-3 hidden text-[12px] text-muted-foreground lg:block">Drag to turn the car, or pick a system.</p>
               {overlay && (
                 <div className="absolute inset-x-3 bottom-3 flex items-center justify-center gap-2">

@@ -131,6 +131,10 @@ export function Car3D({ spots, active, setActive, still, labels, inset, onFail, 
     controls.enabled = !touch
 
     const fg = new THREE.Color().setStyle(getComputedStyle(el).color)
+    // Light theme: a dark skeleton on the light card. Additive light can't darken anything
+    // (it drew the car as a solid black silhouette), so there the x-ray and glows blend
+    // normally, with the line strength as opacity.
+    const light = fg.getHSL({ h: 0, s: 0, l: 0 }).l < 0.5
 
     let disposed = false
     let toWorld: (p: V) => THREE.Vector3 = () => new THREE.Vector3()
@@ -166,7 +170,7 @@ export function Car3D({ spots, active, setActive, still, labels, inset, onFail, 
       return new THREE.CanvasTexture(cv)
     })()
     const halo = (color: THREE.ColorRepresentation, size: number, opacity: number) => {
-      const h = new THREE.Sprite(new THREE.SpriteMaterial({ map: glowTex, color, transparent: true, opacity, depthTest: false, depthWrite: false, blending: THREE.AdditiveBlending }))
+      const h = new THREE.Sprite(new THREE.SpriteMaterial({ map: glowTex, color, transparent: true, opacity: light ? opacity * 0.6 : opacity, depthTest: false, depthWrite: false, blending: light ? THREE.NormalBlending : THREE.AdditiveBlending }))
       h.scale.setScalar(size); h.renderOrder = 11
       return h
     }
@@ -197,10 +201,12 @@ export function Car3D({ spots, active, setActive, still, labels, inset, onFail, 
     // The same model file as the replay (cached after the first load), drawn as an
     // x-ray: see-through, brighter where the surface turns away from the eye.
     const xray = (strength: number) => new THREE.ShaderMaterial({
-      transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, side: THREE.FrontSide,
+      transparent: true, depthWrite: false, blending: light ? THREE.NormalBlending : THREE.AdditiveBlending, side: THREE.FrontSide,
       uniforms: { color: { value: fg }, strength: { value: strength } },
       vertexShader: "varying vec3 vN; varying vec3 vV; void main(){ vec4 mv = modelViewMatrix * vec4(position,1.0); vN = normalize(normalMatrix * normal); vV = normalize(-mv.xyz); gl_Position = projectionMatrix * mv; }",
-      fragmentShader: "uniform vec3 color; uniform float strength; varying vec3 vN; varying vec3 vV; void main(){ float f = 1.0 - abs(dot(normalize(vN), normalize(vV))); gl_FragColor = vec4(color * (pow(f, 3.0) * strength + 0.004), 1.0); }",
+      fragmentShader: light
+        ? "uniform vec3 color; uniform float strength; varying vec3 vN; varying vec3 vV; void main(){ float f = 1.0 - abs(dot(normalize(vN), normalize(vV))); gl_FragColor = vec4(color, clamp(pow(f, 2.2) * strength * 2.4 + 0.01, 0.0, 1.0)); }"
+        : "uniform vec3 color; uniform float strength; varying vec3 vN; varying vec3 vV; void main(){ float f = 1.0 - abs(dot(normalize(vN), normalize(vV))); gl_FragColor = vec4(color * (pow(f, 3.0) * strength + 0.004), 1.0); }",
     })
     loadCar().then(async (gltf) => {
       if (disposed) return

@@ -5,7 +5,6 @@
 /* waive 39b: replay channel and speed chips are player controls (app-UI density) */
 /* waive 40: white on Canary Pink is the brand pairing (owner decision); text on pink is 13px+ medium weight */
 /* waive 58: hero sentence is the owner's copy (15 words) */
-@import "@ibm/plex-mono/css/ibm-plex-mono-all.css";
 
 @tailwind base;
 @tailwind components;
@@ -13,22 +12,22 @@
 
 /* Neue Haas Grotesk Display — self-hosted, carries wordmark/display/UI/body.
    Full weight set; "65 Medium" (weight 500) is the wordmark cut. */
-@font-face{font-family:'Neue Haas Grotesk Display';src:url('/fonts/NeueHaasDisplayXXThin.ttf') format('truetype');font-weight:100;font-style:normal;font-display:swap}
-@font-face{font-family:'Neue Haas Grotesk Display';src:url('/fonts/NeueHaasDisplayXXThinItalic.ttf') format('truetype');font-weight:100;font-style:italic;font-display:swap}
-@font-face{font-family:'Neue Haas Grotesk Display';src:url('/fonts/NeueHaasDisplayXThin.ttf') format('truetype');font-weight:150;font-style:normal;font-display:swap}
-@font-face{font-family:'Neue Haas Grotesk Display';src:url('/fonts/NeueHaasDisplayXThinItalic.ttf') format('truetype');font-weight:150;font-style:italic;font-display:swap}
-@font-face{font-family:'Neue Haas Grotesk Display';src:url('/fonts/NeueHaasDisplayThin.ttf') format('truetype');font-weight:200;font-style:normal;font-display:swap}
-@font-face{font-family:'Neue Haas Grotesk Display';src:url('/fonts/NeueHaasDisplayThinItalic.ttf') format('truetype');font-weight:200;font-style:italic;font-display:swap}
-@font-face{font-family:'Neue Haas Grotesk Display';src:url('/fonts/NeueHaasDisplayLight.ttf') format('truetype');font-weight:300;font-style:normal;font-display:swap}
-@font-face{font-family:'Neue Haas Grotesk Display';src:url('/fonts/NeueHaasDisplayLightItalic.ttf') format('truetype');font-weight:300;font-style:italic;font-display:swap}
-@font-face{font-family:'Neue Haas Grotesk Display';src:url('/fonts/NeueHaasDisplayRoman.ttf') format('truetype');font-weight:400;font-style:normal;font-display:swap}
-@font-face{font-family:'Neue Haas Grotesk Display';src:url('/fonts/NeueHaasDisplayRomanItalic.ttf') format('truetype');font-weight:400;font-style:italic;font-display:swap}
-@font-face{font-family:'Neue Haas Grotesk Display';src:url('/fonts/NeueHaasDisplayMedium.ttf') format('truetype');font-weight:500;font-style:normal;font-display:swap}
-@font-face{font-family:'Neue Haas Grotesk Display';src:url('/fonts/NeueHaasDisplayMediumItalic.ttf') format('truetype');font-weight:500;font-style:italic;font-display:swap}
-@font-face{font-family:'Neue Haas Grotesk Display';src:url('/fonts/NeueHaasDisplayBold.ttf') format('truetype');font-weight:700;font-style:normal;font-display:swap}
-@font-face{font-family:'Neue Haas Grotesk Display';src:url('/fonts/NeueHaasDisplayBoldItalic.ttf') format('truetype');font-weight:700;font-style:italic;font-display:swap}
-@font-face{font-family:'Neue Haas Grotesk Display';src:url('/fonts/NeueHaasDisplayBlack.ttf') format('truetype');font-weight:900;font-style:normal;font-display:swap}
-@font-face{font-family:'Neue Haas Grotesk Display';src:url('/fonts/NeueHaasDisplayBlackItalic.ttf') format('truetype');font-weight:900;font-style:italic;font-display:swap}
+@font-face{font-family:'Neue Haas Grotesk Display';src:url('/fonts/NeueHaasDisplayXXThin.woff2') format('woff2'),url('/fonts/NeueHaasDisplayXXThin.ttf') format('truetype');font-weight:100;font-style:normal;font-display:swap}
+@font-face{font-family:'Neue Haas Grotesk Display';src:url('/fonts/NeueHaasDisplayXXThinItalic.woff2') format('woff2'),url('/fonts/NeueHaasDisplayXXThinItalic.ttf') format('truetype');font-weight:100;font-style:italic;font-display:swap}
+@font-face{font-family:'Neue Haas Grotesk Display';src:url('/fonts/NeueHaasDisplayXThin.woff2') format('woff2'),url('/fonts/NeueHaasDisplayXThin.ttf') format('truetype');font-weight:150;font-style:normal;font-display:swap}
+@font-face{font-family:'Neue Haas Grotesk Display';src:url('/fonts/NeueHaasDisplayXThinItalic.woff2') format('woff2'),url('/fonts/NeueHaasDisplayXThinItalic.ttf') format('truetype');font-weight:150;font-style:italic;font-display:swap}
+@font-face{font-family:'Neue Haas Grotesk Display';src:url('/fonts/NeueHaasDisplayThin.woff2') format('woff2'),url('/fonts/NeueHaasDisplayThin.ttf') format('truetype');font-weight:200;font-style:normal;font-display:swap}
+@font-face{font-family:'Neue Haas Grotesk Display';src:url('/fonts/NeueHaasDisplayThinItalic.woff2') format('woff2'),url('/fonts/NeueHaasDisplayThinItalic.ttf') format('truetype');font-weight:200;font-style:italic;font-display:swap}
+@font-face{font-family:'Neue Haas Grotesk Display';src:url('/fonts/NeueHaasDisplayLight.woff2') format('woff2'),url('/fonts/NeueHaasDisplayLight.ttf') format('truetype');font-weight:300;font-style:normal;font-display:swap}
+@font-face{font-family:'Neue Haas Grotesk Display';src:url('/fonts/NeueHaasDisplayLightItalic.woff2') format('woff2'),url('/fonts/NeueHaasDisplayLightItalic.ttf') format('truetype');font-weight:300;font-style:italic;font-display:swap}
+@font-face{font-family:'Neue Haas Grotesk Display';src:url('/fonts/NeueHaasDisplayRoman.woff2') format('woff2'),url('/fonts/NeueHaasDisplayRoman.ttf') format('truetype');font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:'Neue Haas Grotesk Display';src:url('/fonts/NeueHaasDisplayRomanItalic.woff2') format('woff2'),url('/fonts/NeueHaasDisplayRomanItalic.ttf') format('truetype');font-weight:400;font-style:italic;font-display:swap}
+@font-face{font-family:'Neue Haas Grotesk Display';src:url('/fonts/NeueHaasDisplayMedium.woff2') format('woff2'),url('/fonts/NeueHaasDisplayMedium.ttf') format('truetype');font-weight:500;font-style:normal;font-display:swap}
+@font-face{font-family:'Neue Haas Grotesk Display';src:url('/fonts/NeueHaasDisplayMediumItalic.woff2') format('woff2'),url('/fonts/NeueHaasDisplayMediumItalic.ttf') format('truetype');font-weight:500;font-style:italic;font-display:swap}
+@font-face{font-family:'Neue Haas Grotesk Display';src:url('/fonts/NeueHaasDisplayBold.woff2') format('woff2'),url('/fonts/NeueHaasDisplayBold.ttf') format('truetype');font-weight:700;font-style:normal;font-display:swap}
+@font-face{font-family:'Neue Haas Grotesk Display';src:url('/fonts/NeueHaasDisplayBoldItalic.woff2') format('woff2'),url('/fonts/NeueHaasDisplayBoldItalic.ttf') format('truetype');font-weight:700;font-style:italic;font-display:swap}
+@font-face{font-family:'Neue Haas Grotesk Display';src:url('/fonts/NeueHaasDisplayBlack.woff2') format('woff2'),url('/fonts/NeueHaasDisplayBlack.ttf') format('truetype');font-weight:900;font-style:normal;font-display:swap}
+@font-face{font-family:'Neue Haas Grotesk Display';src:url('/fonts/NeueHaasDisplayBlackItalic.woff2') format('woff2'),url('/fonts/NeueHaasDisplayBlackItalic.ttf') format('truetype');font-weight:900;font-style:italic;font-display:swap}
 
 :root {
   --font-wordmark: 'Neue Haas Grotesk Display', 'Helvetica Neue', Arial, sans-serif;
@@ -45,11 +44,24 @@
   --scrim: 12 10 9;
   --shade: 0 0 0;
   --glow-pink: rgb(255 0 73 / 0.55);
+  /* Shadows and the dialog scrim are softer on the light canvas; .dark below
+     keeps the original dark-mode strengths. */
+  --shadow-float: 0 4px 12px -6px rgb(var(--shade) / 0.18);
+  --shadow-dialog: 0 16px 48px -24px rgb(var(--shade) / 0.28);
+  --shadow-shot: 0 40px 100px -40px rgb(var(--shade) / 0.35);
+  --overlay: rgb(var(--scrim) / 0.45);
+}
+.dark {
   --shadow-float: 0 4px 12px -6px rgb(var(--shade) / 0.5);
   --shadow-dialog: 0 16px 48px -24px rgb(var(--shade) / 0.7);
+  --shadow-shot: 0 40px 120px -40px rgb(var(--shade) / 0.8);
+  --overlay: rgb(0 0 0 / 0.6);
 }
 
 html, body { overflow-x: clip; }
+/* Smooth in-page scrolling (anchor links, back to top), never with reduced motion.
+   <html data-scroll-behavior="smooth"> lets Next turn it off for route changes. */
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
 h1, h2 { text-wrap: balance; }
 button:active, a:active { transform: scale(0.98); }
 @media (prefers-reduced-motion: reduce) { button:active, a:active { transform: none; } }
@@ -60,33 +72,40 @@ body {
 
 @layer base {
   :root {
-    /* Light theme: white canvas, ghost-black text, Canary Pink accent. */
+    /* Light theme: white canvas, ghost-black text, Canary Pink accent. It mirrors
+       dark mode's surface steps: cards sit on the alt band colour (dark: card =
+       background-alt), hairlines carry about the same contrast as dark's white/12,
+       and muted text clears WCAG AA on white and on the alt band. */
     --background: 0 0% 100%;
     --background-alt: 60 8% 97.5%;
     --foreground: 20 14.3% 4.1%;
 
-    --card: 0 0% 100%;
+    --card: 60 8% 97.5%;
     --card-foreground: 20 14.3% 4.1%;
     --popover: 0 0% 100%;
     --popover-foreground: 20 14.3% 4.1%;
 
     --primary: 342.8 100% 50%;
     --primary-foreground: 0 0% 100%;
+    /* Pink for small text: #ff0049 is 3.9:1 on white, this is 5.8:1. */
+    --primary-ink: 343 100% 40%;
 
-    --secondary: 30 6.7% 94.1%;
+    --secondary: 30 6.7% 92%;
     --secondary-foreground: 20 14.3% 4.1%;
 
     --muted: 60 7.7% 97.5%;
-    --muted-foreground: 60 3% 53.9%;
+    --muted-foreground: 30 4% 41%;
+    /* Dimmed large text (unpicked list items): 3:1 or better on the alt band. */
+    --faint-foreground: 30 4% 41% / 0.78;
 
-    --accent: 30 6.7% 94.1%;
+    --accent: 30 6.7% 92%;
     --accent-foreground: 20 14.3% 4.1%;
 
     --destructive: 0 84.2% 60.2%;
     --destructive-foreground: 0 0% 98%;
 
-    --border: 30 6.7% 94.1%;
-    --input: 48 5% 80.2%;
+    --border: 30 6.7% 85%;
+    --input: 30 6% 78%;
     --ring: 342.8 100% 50%;
 
     --chart-1: 12 76% 61%;
@@ -110,12 +129,14 @@ body {
 
     --primary: 342.8 100% 50%;
     --primary-foreground: 0 0% 100%;
+    --primary-ink: 342.8 100% 50%;
 
     --secondary: 48 8.2% 12%;
     --secondary-foreground: 0 0% 98%;
 
     --muted: 48 8.2% 12%;
     --muted-foreground: 0 0% 65%;
+    --faint-foreground: 0 0% 65% / 0.6;
 
     --accent: 48 8.2% 12%;
     --accent-foreground: 0 0% 98%;
@@ -237,43 +258,6 @@ body {
   .canary-word-out { display: none; }
 }
 
-/* Footer brand signature. The wordmark is real outlines — /canary-wordmark.svg,
-   generated from the Neue Haas Medium wordmark cut — used as a mask, with a
-   fixed-pitch line hatch showing through it. Both the wrapper and the mark size
-   off one vw-based width, so the mark's proportions are identical at every
-   viewport. (The old version scaled font-size fluidly against a container whose
-   height stepped at breakpoints, which is what made the 'y' drift on resize.)
-   The bottom fade lives in the SVG's own alpha gradient. */
-.canary-signature-wrap {
-  /* 102.5vw capped at 1458px reproduces the scale the old text version landed on
-     (clamp(7rem, 36vw, 32rem) x the wordmark's 2.848em advance), minus the drift. */
-  --wm-w: min(102.5vw, 1458px);
-  --wm-aspect: 4.1065; /* 2854 / 695, the fixed wordmark in public/canary-wordmark.svg */
-  --wm-h: calc(var(--wm-w) / var(--wm-aspect));
-  /* Show this fraction of the mark; overflow-hidden cuts the rest, so the letters
-     run off the bottom of the page. A multiplier of --wm-h (not a fixed height)
-     keeps the crop proportional at every viewport. */
-  --wm-crop: 0.82;
-  height: calc(var(--wm-h) * var(--wm-crop));
-}
-.canary-signature {
-  width: var(--wm-w);
-  height: var(--wm-h);
-  background-image: repeating-linear-gradient(
-    to bottom,
-    var(--canary-pink) 0px,
-    var(--canary-pink) 2px,
-    transparent 2px,
-    transparent 6px
-  );
-  -webkit-mask-image: url("/canary-wordmark.svg");
-  mask-image: url("/canary-wordmark.svg");
-  -webkit-mask-size: 100% 100%;
-  mask-size: 100% 100%;
-  -webkit-mask-repeat: no-repeat;
-  mask-repeat: no-repeat;
-}
-
 /* Hero CAN-data field: a soft radial mask drifts across the glow layer, lighting
    whichever characters fall inside it. Masking (rather than repainting spans)
    keeps this on the compositor — no per-frame React work. */
@@ -345,5 +329,8 @@ body {
 .ios-start-label { font: 600 11px/1 var(--font-sans); color: #f5f4f2; text-shadow: 0 0 3px rgba(0,0,0,0.9), 0 0 1px rgba(0,0,0,1); }
 .show-cover { transition: transform 0.42s cubic-bezier(0.32, 0.72, 0, 1); }
 @media (prefers-reduced-motion: reduce) { .show-cover { transition: none; } }
-/* Everything that works in the replay showcase shows the pointer; decorative chrome doesn't. */
+/* Controls in the replay showcase show the pointer (the app chrome sets it inline). */
 #replay button:not(:disabled), #replay [role="slider"], #replay select, #replay input[type="range"] { cursor: pointer; }
+
+/* The 3D car's opening-frame still (How it works): one per theme, only the current one shown. */
+html.dark .car-still-light, html:not(.dark) .car-still-dark { display: none; }

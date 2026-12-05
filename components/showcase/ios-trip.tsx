@@ -154,7 +154,7 @@ export function IosTrip({ u, onWatch, onEvent }: { u: number; onWatch: () => voi
       {/* Tab bar */}
       <div className="ios-glass absolute bottom-[22px] left-[22px] right-[22px] z-20 flex h-[59px] items-center justify-between rounded-full px-[5px]">
         {[["Home", I.home], ["Fleet", I.fleet], ["Map", I.map], ["Activity", I.activity]].map(([t, icon], k) => (
-          <span key={t as string} className={`flex h-[49px] flex-1 flex-col items-center justify-center gap-[1px] rounded-full text-[12px] font-semibold ${k === 3 ? "bg-white/[0.12]" : ""}`} style={{ color: k === 3 ? P.pinkText : P.ink }}>
+          <span key={t as string} className={`cursor-pointer flex h-[49px] flex-1 flex-col items-center justify-center gap-[1px] rounded-full text-[12px] font-semibold ${k === 3 ? "bg-white/[0.12]" : ""}`} style={{ color: k === 3 ? P.pinkText : P.ink }}>
             <span className="flex h-[26px] items-center">{icon as React.ReactNode}</span>{t as string}
           </span>
         ))}

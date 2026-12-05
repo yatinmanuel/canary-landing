@@ -15,7 +15,7 @@ export default {
   ],
   theme: {
   	extend: {
-  		boxShadow: { float: 'var(--shadow-float)', dialog: 'var(--shadow-dialog)' },
+  		boxShadow: { float: 'var(--shadow-float)', dialog: 'var(--shadow-dialog)', shot: 'var(--shadow-shot)' },
   		fontFamily: {
   			sans: ['"Neue Haas Grotesk Display"', 'Helvetica Neue', 'Arial', 'sans-serif'],
   			mono: ['"IBM Plex Mono"', 'ui-monospace', 'SF Mono', 'Menlo', 'monospace'],
@@ -39,7 +39,8 @@ export default {
   			},
   			primary: {
   				DEFAULT: 'hsl(var(--primary))',
-  				foreground: 'hsl(var(--primary-foreground))'
+  				foreground: 'hsl(var(--primary-foreground))',
+  				ink: 'hsl(var(--primary-ink))'
   			},
   			secondary: {
   				DEFAULT: 'hsl(var(--secondary))',
@@ -49,6 +50,7 @@ export default {
   				DEFAULT: 'hsl(var(--muted))',
   				foreground: 'hsl(var(--muted-foreground))'
   			},
+  			faint: 'hsl(var(--faint-foreground))',
   			accent: {
   				DEFAULT: 'hsl(var(--accent))',
   				foreground: 'hsl(var(--accent-foreground))'

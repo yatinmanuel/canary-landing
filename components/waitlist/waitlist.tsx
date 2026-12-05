@@ -18,7 +18,7 @@ const SIZES = [
   { value: "100+", label: "100+" },
 ]
 const field =
-  "h-12 w-full rounded-xl border border-border bg-background px-4 text-[15px] text-foreground outline-none transition-colors placeholder:text-muted-foreground/80 focus-visible:border-primary focus-visible:ring-2 focus-visible:ring-primary/30"
+  "h-12 w-full rounded-xl border border-input bg-background px-4 text-[15px] text-foreground outline-none transition-colors placeholder:text-muted-foreground/80 focus-visible:border-primary focus-visible:ring-2 focus-visible:ring-primary/30"
 
 export function WaitlistProvider({ children }: { children: ReactNode }) {
   const [open, setOpen] = useState(false)
@@ -79,7 +79,7 @@ export function WaitlistProvider({ children }: { children: ReactNode }) {
                     {SIZES.map((s) => (
                       <button key={s.value} type="button" role="radio" aria-checked={size === s.value} onClick={() => setSize(size === s.value ? "" : s.value)}
                         className={cn("h-11 rounded-xl border text-[14px] tabular-nums transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary",
-                          size === s.value ? "border-primary bg-primary/10 text-foreground" : "border-border text-muted-foreground hover:border-foreground/30 hover:text-foreground")}>
+                          size === s.value ? "border-primary bg-primary/10 text-foreground" : "border-input text-muted-foreground hover:border-foreground/30 hover:text-foreground")}>
                         {s.label}
                       </button>
                     ))}
@@ -87,7 +87,7 @@ export function WaitlistProvider({ children }: { children: ReactNode }) {
                 </fieldset>
                 {/* Honeypot, hidden from people and screen readers. */}
                 <input name="website" tabIndex={-1} autoComplete="off" aria-hidden className="absolute -left-[9999px] h-0 w-0 opacity-0" />
-                <p aria-live="polite" className="min-h-0 text-[14px] text-primary empty:hidden">{error ?? ""}</p>
+                <p aria-live="polite" className="min-h-0 text-[14px] text-primary-ink empty:hidden">{error ?? ""}</p>
                 <button type="submit" disabled={state === "sending"}
                   className="mt-2 inline-flex h-12 items-center justify-center gap-2 rounded-[10px] bg-primary px-6 text-[15px] font-medium text-primary-foreground transition-opacity hover:opacity-90 disabled:opacity-60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-card">
                   {state === "sending" && <LoaderIcon className="size-4 animate-spin" />}
