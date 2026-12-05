@@ -16,7 +16,7 @@ import redrock from "@/lib/routes/redrock.json"
 export type LngLat = [number, number]
 export type Severity = "info" | "warning" | "critical"
 export type Ev = { at: number; kind: string; severity: Severity; title: string; detail: string }
-export type Reading = { mph: number; rpm: number; gear: number; throttle: number; brake: number; g: number; abs: boolean }
+export type Reading = { mph: number; rpm: number; gear: number; throttle: number; brake: number; g: number; abs: boolean; gLong: number; gLat: number }
 
 export const TONE: Record<Severity, string> = { critical: "#ff0049", warning: "#f5a524", info: "#a6a29c" }
 export const SEVERITY: Record<Severity, string> = { critical: "Critical", warning: "Warning", info: "Notice" }
@@ -92,9 +92,12 @@ export function makeDrive(o: { name: string; place: string; coords: LngLat[]; pl
   })
 
   // Speed targets: grip-limited in corners, event overrides on top.
+  // A driver reads the road ahead, not every kink in the map's line: speed
+  // follows curvature averaged over ±150 m, with gentle throttle and braking.
   const comfort = 3.2 // m/s² sideways, everyday spirited driving
-  const target = K.map((k) => Math.min(o.vmax, Math.sqrt(comfort / Math.max(k, 1e-6))))
-  const accel = K.map(() => 2.6), decel = K.map(() => 3.8)
+  const KS = K.map((_, i) => { let m = 0, c = 0; for (let j = i - 30; j <= i + 30; j++) if (j >= 0 && j <= n) { m += K[j]; c++ } return Math.max(m / c, K[i] * 0.5) })
+  const target = KS.map((k) => Math.min(o.vmax, Math.sqrt(comfort / Math.max(k, 1e-6))))
+  const accel = K.map(() => 1.2), decel = K.map(() => 1.8)
   const stops = new Map<number, number>() // index → seconds stopped
   for (const e of placed) {
     const span = (m: number) => [Math.max(0, e.i - Math.round(m / DS)), Math.min(n, e.i + Math.round(m / DS))]
@@ -118,6 +121,12 @@ export function makeDrive(o: { name: string; place: string; coords: LngLat[]; pl
   const v = target.slice()
   for (let i = 1; i <= n; i++) v[i] = Math.min(v[i], Math.sqrt(v[i - 1] ** 2 + 2 * accel[i] * DS))
   for (let i = n - 1; i >= 0; i--) v[i] = Math.min(v[i], Math.sqrt(v[i + 1] ** 2 + 2 * decel[i] * DS))
+  // Even out the small lifts between bends (±60 m), except around the events,
+  // which keep their exact speeds; never faster than the road allows.
+  const keep = new Set<number>()
+  for (const e of placed) for (let i = e.i - 90; i <= ("corner" in e ? e.corner : e.i) + 40; i++) keep.add(i)
+  const vs = v.map((x, i) => { if (keep.has(i)) return x; let m = 0, c = 0; for (let j = i - 12; j <= i + 12; j++) if (j >= 0 && j <= n) { m += v[j]; c++ } return Math.min(m / c, x * 1.12, target[i] * 1.12) })
+  for (let i = 0; i <= n; i++) v[i] = vs[i]
   // An impact: speed drops by ~18 mph in a few metres, then the car limps on.
   for (const e of placed) if (e.kind === "impact") {
     const drop = Math.min(8, v[e.i] * 0.6)
@@ -150,7 +159,7 @@ export function makeDrive(o: { name: string; place: string; coords: LngLat[]; pl
     // A deceleration beyond any brake (an impact) isn't the pedal: the driver brakes after.
     const brake = -st.a > 11 ? 0.35 : Math.min(1, Math.max(0, -st.a / 9))
     const throttle = st.throttle ?? (revving ? 0.95 : Math.min(1, Math.max(0, st.a > 0 ? 0.25 + st.a / 4 : 0.15 - brake)))
-    return { mph, rpm: Math.min(rpm, 7350), gear, throttle, brake, g: Math.min(2, Math.hypot(st.a, st.lat) / G), abs: -st.a > 7 }
+    return { mph, rpm: Math.min(rpm, 7350), gear, throttle, brake, g: Math.min(2, Math.hypot(st.a, st.lat) / G), abs: -st.a > 7, gLong: st.a / G, gLat: st.lat / G }
   }
 
   /** The state at a fraction u of the drive's time. */
