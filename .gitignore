@@ -133,8 +133,10 @@ dist
 # Copied from node_modules on install (package.json postinstall)
 /public/maplibre/
 
-# BMW iDrive model: local only until licensing is settled
-public/models/
+# BMW iDrive model (car.glb) is committed by the owner's decision (5 Dec 2026),
+# licensing still unsettled. Ignore anything else dropped in the folder.
+public/models/*
+!public/models/car.glb
 
 # Local design screenshots and tool state
 /*.png
