@@ -17,6 +17,15 @@ import { useInView } from "@/lib/use-in-view"
 const FRAME_W = PHONE_W + 22
 const FRAME_H = PHONE_H + 22
 const SPEED = 6 // drive seconds per second at 1×
+// Both apps open paused mid-drive, on the event nearest the middle, so the
+// first look is a moment worth reading; nothing moves until someone presses play.
+const MID = (() => {
+  const e = [...EVENTS].sort((p, q) => Math.abs(p.at - 0.45) - Math.abs(q.at - 0.45))[0]
+  // The hardest reading in the event's first seconds, where its card is showing.
+  const near = SAMPLES.filter((x) => x.u >= e.at && x.u <= e.at + 4 / DRIVE.duration)
+  const peak = near.reduce((b, x) => (Math.hypot(x.gLong, x.gLat) > Math.hypot(b.gLong, b.gLat) ? x : b), near[0])
+  return peak?.u ?? e.at
+})()
 
 function useWidth<T extends HTMLElement>() {
   const ref = useRef<T | null>(null)
@@ -33,35 +42,18 @@ function useWidth<T extends HTMLElement>() {
 }
 
 export function Replay() {
-  const [u, setU] = useState(0)
+  const [u, setU] = useState(MID)
   const [playing, setPlaying] = useState(false)
   const [rate, setRate] = useState(2)
-  const [screen, setScreen] = useState<"trip" | "replay">("trip")
-  const [coverMounted, setCoverMounted] = useState(false)
-  const [stage, width, attach, stageEl] = useWidth<HTMLDivElement>()
-  const started = useRef(false)
+  const [screen, setScreen] = useState<"trip" | "replay">("replay")
+  const [coverMounted, setCoverMounted] = useState(true)
+  const [stage, width, attach] = useWidth<HTMLDivElement>()
 
   const open = (at?: number) => {
     setCoverMounted(true)
     requestAnimationFrame(() => setScreen("replay"))
     if (at !== undefined) setU(Math.max(0, at - 2 / DRIVE.duration))
   }
-
-  // Start once in view: the web app plays, and the phone opens its replay.
-  useEffect(() => {
-    const el = stageEl
-    if (!el || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return
-    let t = 0
-    const io = new IntersectionObserver(([e]) => {
-      if (e.isIntersecting && !started.current) {
-        started.current = true
-        setPlaying(true)
-        t = window.setTimeout(() => open(), 1400)
-      }
-    }, { threshold: 0.35 })
-    io.observe(el)
-    return () => { io.disconnect(); clearTimeout(t) }
-  }, [stageEl])
 
   // Only what is on screen moves.
   const inView = useInView(stage, 0.1)

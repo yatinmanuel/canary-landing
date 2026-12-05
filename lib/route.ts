@@ -106,8 +106,9 @@ export function makeDrive(o: { name: string; place: string; coords: LngLat[]; pl
       const [a, b] = span(25); for (let i = a; i <= b; i++) target[i] = Math.max(target[i], Math.sqrt(want / Math.max(K[i], 1e-6)))
     }
     if (e.kind === "hard_brake" && "corner" in e) {
-      for (let i = Math.max(0, e.i - 80); i < e.i; i++) target[i] = o.vmax // carrying speed in
-      for (let i = e.i; i <= e.corner; i++) decel[i] = 8.2
+      for (let i = Math.max(0, e.i - 80); i < e.i; i++) { target[i] = o.vmax; accel[i] = 3.4 } // carrying speed in
+      // The braking zone uses the corner's exact shape, not the averaged road.
+      for (let i = e.i; i <= e.corner; i++) { decel[i] = 8.2; target[i] = Math.min(o.vmax, Math.sqrt(comfort / Math.max(K[i], 1e-6))) }
     }
     if (e.kind === "launch" || e.kind === "burnout") {
       target[e.i] = 0; stops.set(e.i, e.kind === "launch" ? 9 : 7)
@@ -187,7 +188,7 @@ export function makeDrive(o: { name: string; place: string; coords: LngLat[]; pl
     const r = readingAt(at)
     const mph = Math.round(r.mph)
     const detail = {
-      hard_brake: `${r.g.toFixed(2)} g of braking at ${mph} mph${r.abs ? ", ABS active" : ""}`,
+      hard_brake: `${(-r.gLong).toFixed(2)} g of braking at ${mph} mph${r.abs ? ", ABS active" : ""}`,
       hard_corner: `${r.g.toFixed(2)} g sideways at ${mph} mph`,
       traction_loss: `Rear stepped out at ${mph} mph on a tight bend`,
       launch: `${Math.round(r.rpm / 100) * 100} rpm, clutch dropped from a stop`,
