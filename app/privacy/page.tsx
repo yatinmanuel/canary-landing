@@ -36,6 +36,13 @@ const sections: LegalSection[] = [
             the message.
           </li>
           <li>
+            <strong className="font-medium text-foreground">Waitlist signups.</strong> If you join
+            the waitlist, we receive your email address, organization and fleet size. Our email
+            provider, Resend, holds them so we can email you about your place on the waitlist.
+            We send our newsletter, Canary Notes, only if you tick the box and confirm by email.
+            Every email has an unsubscribe link.
+          </li>
+          <li>
             <strong className="font-medium text-foreground">Standard server logs.</strong> Our
             hosting provider automatically records basic request data such as IP address,
             browser type and pages requested, to deliver the site and keep it secure.
@@ -61,8 +68,8 @@ const sections: LegalSection[] = [
     title: "How we use it",
     body: (
       <p>
-        We use what you send us to reply to you and, if you asked about early access, to
-        follow up about Canary. We use server logs to operate and protect the site. We do
+        We use what you send us to reply to you and, if you asked about early access or joined
+        the waitlist, to follow up about Canary. We use server logs to operate and protect the site. We do
         not sell your information or use it for advertising.
       </p>
     ),

@@ -1,8 +1,11 @@
 import { NextResponse, type NextRequest } from "next/server"
 
-/* Waitlist signups → Kit (formerly ConvertKit). The key never reaches the
-   browser. Kit's form sends the confirmation email (double opt-in), so a
-   signup only counts once the person confirms. */
+import { FROM, config, confirmEmail, confirmLink, resend } from "@/lib/waitlist"
+import { site } from "@/lib/site"
+
+/* Waitlist signups → Resend (see lib/waitlist.ts). The key never reaches the
+   browser. Joining the waitlist takes effect at once; the optional Canary Notes
+   box sends a confirm link, and a failure there never fails the signup. */
 
 const SIZES = ["1-5", "6-20", "21-100", "100+"] as const
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/
@@ -11,9 +14,8 @@ const hits = new Map<string, number[]>() // per-IP, per server instance: a speed
 const fail = (status: number, error: string) => NextResponse.json({ ok: false, error }, { status })
 
 export async function POST(req: NextRequest) {
-  const key = process.env.KIT_API_KEY
-  const form = process.env.KIT_FORM_ID
-  if (!key || !form) return fail(503, "The waitlist isn't open yet. Email us instead.")
+  const cfg = config()
+  if (!cfg) return fail(503, "The waitlist isn't open yet. Email us instead.")
 
   const ip = req.headers.get("x-forwarded-for")?.split(",")[0]?.trim() ?? "unknown"
   const now = Date.now()
@@ -33,20 +35,35 @@ export async function POST(req: NextRequest) {
   if (organization.length < 2 || organization.length > 120) return fail(400, "Enter your organization's name.")
   if (fleetSize && !SIZES.includes(fleetSize as (typeof SIZES)[number])) return fail(400, "Pick a fleet size.")
 
-  const headers = { "Content-Type": "application/json", "X-Kit-Api-Key": key }
+  const properties = { organization, fleet_size: fleetSize || "Not given" }
   try {
-    const sub = await fetch("https://api.kit.com/v4/subscribers", {
-      method: "POST", headers,
-      body: JSON.stringify({ email_address: email, fields: { organization, fleet_size: fleetSize || "Not given" } }),
-    })
-    if (!sub.ok) throw new Error(`subscriber ${sub.status}`)
-    const add = await fetch(`https://api.kit.com/v4/forms/${encodeURIComponent(form)}/subscribers`, {
-      method: "POST", headers, body: JSON.stringify({ email_address: email }),
-    })
-    if (!add.ok) throw new Error(`form ${add.status}`)
+    // Signing up again counts as asking again: details update and they're subscribed.
+    try {
+      await resend(cfg.key, "POST", "/contacts", { email, unsubscribed: false, properties, segments: [{ id: cfg.segment }] })
+    } catch {
+      const who = encodeURIComponent(email)
+      await resend(cfg.key, "PATCH", `/contacts/${who}`, { unsubscribed: false, properties })
+      await resend(cfg.key, "POST", `/contacts/${who}/segments/${encodeURIComponent(cfg.segment)}`).catch(() => {}) // already in it
+    }
   } catch (e) {
-    console.error("waitlist: Kit request failed", (e as Error).message)
+    console.error("waitlist: Resend request failed", (e as Error).message)
     return fail(502, "Couldn't add you right now. Try again in a minute.")
   }
-  return NextResponse.json({ ok: true })
+
+  let newsletter: "no" | "sent" | "failed" = "no"
+  if (b.newsletter === true) {
+    try {
+      const { html, text } = confirmEmail(confirmLink(cfg.secret, email))
+      await resend(cfg.key, "POST", "/emails", {
+        from: FROM, to: [email], reply_to: site.email, subject: "Confirm your Canary Notes subscription", html, text,
+        tags: [{ name: "kind", value: "notes_confirm" }],
+      })
+      newsletter = "sent"
+    } catch (e) {
+      // Most likely the free plan's 100-a-day cap. The waitlist signup above still stands.
+      console.error("waitlist: Notes confirm email failed", (e as Error).message)
+      newsletter = "failed"
+    }
+  }
+  return NextResponse.json({ ok: true, newsletter })
 }

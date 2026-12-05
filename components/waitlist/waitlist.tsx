@@ -26,6 +26,7 @@ export function WaitlistProvider({ children }: { children: ReactNode }) {
   const [state, setState] = useState<"idle" | "sending" | "done">("idle")
   const [error, setError] = useState<string | null>(null)
   const [size, setSize] = useState("")
+  const [notes, setNotes] = useState<"no" | "sent" | "failed">("no") // what happened to the newsletter opt-in
 
   const show = (where: string) => {
     setFrom(where); setError(null); setOpen(true)
@@ -40,12 +41,12 @@ export function WaitlistProvider({ children }: { children: ReactNode }) {
       const r = await fetch("/api/waitlist", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ email: f.get("email"), organization: f.get("organization"), fleetSize: size, website: f.get("website") }),
+        body: JSON.stringify({ email: f.get("email"), organization: f.get("organization"), fleetSize: size, newsletter: f.get("newsletter") === "on", website: f.get("website") }),
       })
       const j = await r.json().catch(() => ({}))
       if (!r.ok || !j.ok) { setError(j.error ?? "Couldn't add you right now. Try again in a minute."); setState("idle"); return }
-      track("waitlist_submitted", { from, fleet_size: size || "not_given" })
-      setState("done")
+      track("waitlist_submitted", { from, fleet_size: size || "not_given", newsletter: j.newsletter ?? "no" })
+      setNotes(j.newsletter ?? "no"); setState("done")
     } catch {
       setError("You seem to be offline. Try again."); setState("idle")
     }
@@ -59,8 +60,12 @@ export function WaitlistProvider({ children }: { children: ReactNode }) {
           {state === "done" ? (
             <div className="py-2">
               <span className="grid size-11 place-items-center rounded-full bg-primary/12 text-primary"><CheckIcon className="size-5" /></span>
-              <DialogTitle className="mt-5">Check your inbox</DialogTitle>
-              <DialogDescription>We sent a link to confirm your email. Once you click it, you&apos;re on the list, and we&apos;ll be in touch as Canary opens up.</DialogDescription>
+              <DialogTitle className="mt-5">You&apos;re on the list</DialogTitle>
+              <DialogDescription>
+                We&apos;ll be in touch as Canary opens up.
+                {notes === "sent" && " To get Canary Notes too, click the link we just emailed you."}
+                {notes === "failed" && " We couldn't send the Canary Notes confirmation just now; tick the box again another day."}
+              </DialogDescription>
             </div>
           ) : (
             <>
@@ -85,6 +90,10 @@ export function WaitlistProvider({ children }: { children: ReactNode }) {
                     ))}
                   </div>
                 </fieldset>
+                <label className="flex cursor-pointer items-start gap-3 text-[14px] text-muted-foreground">
+                  <input name="newsletter" type="checkbox" className="mt-[3px] size-4 shrink-0 cursor-pointer rounded border-input accent-[hsl(var(--primary))]" />
+                  <span>Also send me Canary Notes, our occasional newsletter. We&apos;ll email you to confirm.</span>
+                </label>
                 {/* Honeypot, hidden from people and screen readers. */}
                 <input name="website" tabIndex={-1} autoComplete="off" aria-hidden className="absolute -left-[9999px] h-0 w-0 opacity-0" />
                 <p aria-live="polite" className="min-h-0 text-[14px] text-primary-ink empty:hidden">{error ?? ""}</p>
