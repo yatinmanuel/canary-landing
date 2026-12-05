@@ -33,12 +33,12 @@ export default function Footer() {
         </nav>
       </div>
 
-      <div className="canary-signature-wrap relative overflow-hidden">
+      <div className="canary-signature-wrap">
         <Link
           href="/"
           aria-hidden
           tabIndex={-1}
-          className="canary-signature absolute left-1/2 top-0 block -translate-x-1/2 transition-opacity hover:opacity-80"
+          className="canary-signature transition-opacity hover:opacity-80"
         />
       </div>
     </footer>

@@ -225,20 +225,27 @@ body {
    height stepped at breakpoints, which is what made the 'y' drift on resize.)
    The bottom fade lives in the SVG's own alpha gradient. */
 .canary-signature-wrap {
-  /* 102.5vw capped at 1458px reproduces the scale the old text version landed on
-     (clamp(7rem, 36vw, 32rem) x the wordmark's 2.848em advance), minus the drift. */
-  --wm-w: min(102.5vw, 1458px);
-  --wm-aspect: 4.0978;
-  --wm-h: calc(var(--wm-w) / var(--wm-aspect));
-  /* Show this fraction of the mark; overflow-hidden cuts the rest, so the letters
-     run off the bottom of the page. A multiplier of --wm-h (not a fixed height)
-     keeps the crop proportional at every viewport. */
-  --wm-crop: 0.82;
-  height: calc(var(--wm-h) * var(--wm-crop));
+  /* The wordmark is sized off the footer's own width (not vw, which includes the
+     scrollbar), capped at 1458px, so it runs edge to edge with no letter clipped:
+     the SVG's viewBox is the ink's own bounds, 'c' to 'y'. It was 102.5vw, which
+     cut the 'y' into a 'v' at the right edge. */
+  display: flex;
+  justify-content: center;
+  overflow: hidden;
 }
 .canary-signature {
+  --wm-w: min(100%, 1458px);
+  --wm-aspect: 4.1065; /* 2854 x 695, the corrected-spacing wordmark */
+  /* How much of the mark shows. 1 = the whole word, the 'y' tail included (the SVG
+     fades it out); below 1 a negative bottom margin (a % of the width, so it scales
+     with the mark) lets the wrap's overflow cut the rest off. At 0.82 the tail was
+     cut and the 'y' read as a 'v'. */
+  --wm-crop: 1;
+  display: block;
+  flex: none;
   width: var(--wm-w);
-  height: var(--wm-h);
+  aspect-ratio: var(--wm-aspect);
+  margin-bottom: calc(var(--wm-w) / var(--wm-aspect) * (var(--wm-crop) - 1));
   background-image: repeating-linear-gradient(
     to bottom,
     var(--canary-pink) 0px,
