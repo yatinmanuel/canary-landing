@@ -345,3 +345,5 @@ body {
 .ios-start-label { font: 600 11px/1 var(--font-sans); color: #f5f4f2; text-shadow: 0 0 3px rgba(0,0,0,0.9), 0 0 1px rgba(0,0,0,1); }
 .show-cover { transition: transform 0.42s cubic-bezier(0.32, 0.72, 0, 1); }
 @media (prefers-reduced-motion: reduce) { .show-cover { transition: none; } }
+/* Everything that works in the replay showcase shows the pointer; decorative chrome doesn't. */
+#replay button:not(:disabled), #replay [role="slider"], #replay select, #replay input[type="range"] { cursor: pointer; }
