@@ -6,30 +6,23 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint .",
-    "postinstall": "node -e \"const f=require('fs');f.mkdirSync('public/maplibre',{recursive:true});f.copyFileSync('node_modules/maplibre-gl/dist/maplibre-gl-worker.mjs','public/maplibre/maplibre-gl-worker.mjs')\""
+    "lint": "eslint ."
   },
   "dependencies": {
     "@ibm/plex-mono": "^1.1.0",
-    "@radix-ui/react-accordion": "1.2.11",
-    "@radix-ui/react-dialog": "1.1.14",
     "lucide-react": "^0.475.0",
-    "maplibre-gl": "6.16.0",
-    "next": "16.4.6",
+    "next": "16.4.2",
     "next-themes": "^0.4.4",
-    "posthog-js": "1.446.3",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
-    "tailwindcss-animate": "^1.0.7",
-    "three": "^0.170.0"
+    "tailwindcss-animate": "^1.0.7"
   },
   "devDependencies": {
     "@types/node": "^20",
     "@types/react": "^19.3.0",
     "@types/react-dom": "^19.3.0",
-    "@types/three": "^0.170.0",
     "eslint": "^9.39.5",
-    "eslint-config-next": "16.4.6",
+    "eslint-config-next": "16.4.2",
     "postcss": "^8.5.2",
     "tailwindcss": "^3.4.17",
     "typescript": "^5"

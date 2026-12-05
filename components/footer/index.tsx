@@ -4,7 +4,6 @@ import { container } from "@/components/basic/primitives";
 import { site } from "@/lib/site";
 
 const links = [
-  { title: "Vision", href: "/vision" },
   { title: "Privacy", href: "/privacy" },
   { title: "Terms", href: "/terms" },
 ];

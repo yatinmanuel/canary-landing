@@ -15,17 +15,12 @@ export default {
   ],
   theme: {
   	extend: {
-  		boxShadow: { float: 'var(--shadow-float)', dialog: 'var(--shadow-dialog)' },
   		fontFamily: {
   			sans: ['"Neue Haas Grotesk Display"', 'Helvetica Neue', 'Arial', 'sans-serif'],
   			mono: ['"IBM Plex Mono"', 'ui-monospace', 'SF Mono', 'Menlo', 'monospace'],
   		},
   		colors: {
-  			canary: 'var(--canary-pink)',
-  			harness: 'var(--harness-pink)',
-  			ghost: 'var(--ghost-black)',
-  			warn: 'rgb(245 165 36 / <alpha-value>)',
-  			notice: 'rgb(166 162 156 / <alpha-value>)',
+  			canary: '#ff0049',
   			background: 'hsl(var(--background))',
   			'background-alt': 'hsl(var(--background-alt))',
   			foreground: 'hsl(var(--foreground))',

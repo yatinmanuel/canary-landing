@@ -23,9 +23,7 @@ export function ContactLink({
   return (
     <a
       href={mailto(subject)}
-      data-track="contact_clicked"
-      data-track-label={label}
-      className={`inline-flex h-[46px] shrink-0 items-center justify-center rounded-[10px] px-6 text-[13.5px] font-medium transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 ${tones[tone]} ${className}`}
+      className={`inline-flex h-[46px] shrink-0 items-center justify-center rounded-full px-6 text-[13.5px] font-medium transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 ${tones[tone]} ${className}`}
     >
       {label}
     </a>

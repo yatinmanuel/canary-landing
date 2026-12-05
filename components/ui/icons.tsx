@@ -11,7 +11,6 @@ export function Discord(props: React.SVGProps<SVGSVGElement>) {
 export function Canary(props: React.SVGProps<SVGSVGElement>) {
   return (
     <svg
-      aria-hidden
       id="Layer_1"
       data-name="Layer 1"
       xmlns="http://www.w3.org/2000/svg"
@@ -34,7 +33,6 @@ export function Canary(props: React.SVGProps<SVGSVGElement>) {
 export function CanaryFull(props: React.SVGProps<SVGSVGElement>) {
   return (
     <svg
-      aria-hidden
       id="Layer_1"
       data-name="Layer 1"
       xmlns="http://www.w3.org/2000/svg"

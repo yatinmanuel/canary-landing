@@ -1,10 +1,3 @@
-/* Hallmark · v2.0.0 · redesign: polish · built: the project · genre: modern-minimal · theme: brand (Canary Pink on Ghost Black, Neue Haas Grotesk Display) */
-/* critique: the drive replays and the car X-ray carry the page; the risk was floating chrome and stray literals, now tokenised */
-/* waive 4: compare.tsx and replay.tsx overlays float on a live map, which needs a surface for contrast; not a card in a card */
-/* waive 19: app/terms/page.tsx dash is legal text, never reworded */
-/* waive 39b: replay channel and speed chips are player controls (app-UI density) */
-/* waive 40: white on Canary Pink is the brand pairing (owner decision); text on pink is 13px+ medium weight */
-/* waive 58: hero sentence is the owner's copy (15 words) */
 @import "@ibm/plex-mono/css/ibm-plex-mono-all.css";
 
 @tailwind base;
@@ -37,22 +30,9 @@
   --font-mono: 'IBM Plex Mono', ui-monospace, 'SF Mono', Menlo, monospace;
 
   --canary-pink: #ff0049;
-  --harness-pink: #ff8fb0;
   --stealth-grey: #cdcbcb;
   --ghost-black: #0c0a09;
-  --warn: #f5a524;
-  --notice: #a6a29c;
-  --scrim: 12 10 9;
-  --shade: 0 0 0;
-  --glow-pink: rgb(255 0 73 / 0.55);
-  --shadow-float: 0 4px 12px -6px rgb(var(--shade) / 0.5);
-  --shadow-dialog: 0 16px 48px -24px rgb(var(--shade) / 0.7);
 }
-
-html, body { overflow-x: clip; }
-h1, h2 { text-wrap: balance; }
-button:active, a:active { transform: scale(0.98); }
-@media (prefers-reduced-motion: reduce) { button:active, a:active { transform: none; } }
 
 body {
   font-family: var(--font-sans);
@@ -248,7 +228,7 @@ body {
   /* 102.5vw capped at 1458px reproduces the scale the old text version landed on
      (clamp(7rem, 36vw, 32rem) x the wordmark's 2.848em advance), minus the drift. */
   --wm-w: min(102.5vw, 1458px);
-  --wm-aspect: 4.1065; /* 2854 / 695, the fixed wordmark in public/canary-wordmark.svg */
+  --wm-aspect: 4.0978;
   --wm-h: calc(var(--wm-w) / var(--wm-aspect));
   /* Show this fraction of the mark; overflow-hidden cuts the rest, so the letters
      run off the bottom of the page. A multiplier of --wm-h (not a fixed height)
@@ -279,9 +259,9 @@ body {
    keeps this on the compositor — no per-frame React work. */
 .canary-can-glow {
   color: var(--canary-pink);
-  text-shadow: 0 0 6px var(--glow-pink);
-  -webkit-mask-image: radial-gradient(circle at center, black 0%, rgb(var(--shade) / 0.45) 42%, transparent 68%);
-  mask-image: radial-gradient(circle at center, black 0%, rgb(var(--shade) / 0.45) 42%, transparent 68%);
+  text-shadow: 0 0 6px rgba(255, 0, 73, 0.55);
+  -webkit-mask-image: radial-gradient(circle at center, black 0%, rgba(0,0,0,0.45) 42%, transparent 68%);
+  mask-image: radial-gradient(circle at center, black 0%, rgba(0,0,0,0.45) 42%, transparent 68%);
   -webkit-mask-repeat: no-repeat;
   mask-repeat: no-repeat;
   -webkit-mask-size: 48% 64%;
@@ -299,36 +279,4 @@ body {
 }
 @media (prefers-reduced-motion: reduce) {
   .canary-can-glow { animation: none; }
-}
-
-/* Map credits (OpenStreetMap, OpenFreeMap) stay collapsed to their (i) button
-   until hovered or tapped, so they don't cover the map on small screens. */
-.maplibregl-ctrl-attrib.maplibregl-compact-show:not(:hover):not(:focus-within) .maplibregl-ctrl-attrib-inner { display: none; }
-.maplibregl-ctrl-attrib.maplibregl-compact-show:not(:hover):not(:focus-within) { padding: 2px 24px 2px 0; }
-
-/* How it works: the thin bar under the current step while it advances by itself. */
-/* Event clips: decorative loops, never a player. Hide every native control surface
-   (iOS shows a start-playback button when autoplay is held back, e.g. Low Power Mode). */
-.ev-video { pointer-events: none; }
-.ev-video::-webkit-media-controls, .ev-video::-webkit-media-controls-panel,
-.ev-video::-webkit-media-controls-start-playback-button,
-.ev-video::-webkit-media-controls-overlay-play-button { display: none !important; -webkit-appearance: none; }
-@keyframes canary-fade-in { from { opacity: 0; } to { opacity: 1; } }
-.canary-fade-in { animation: canary-fade-in 0.6s ease-out both; }
-@media (prefers-reduced-motion: reduce) { .canary-fade-in { animation: none; } }
-@keyframes how-progress { from { transform: scaleX(0); } to { transform: scaleX(1); } }
-
-/* What it catches: chart draws in, the matched stretch glows, the moment pulses. */
-@keyframes ev-draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
-@keyframes ev-in { from { opacity: 0; } to { opacity: 1; } }
-@keyframes ev-ping { 0% { transform: scale(1); opacity: 0.7; } 100% { transform: scale(3.2); opacity: 0; } }
-.ev-draw { stroke-dasharray: 1; stroke-dashoffset: 1; animation: ev-draw 1.5s cubic-bezier(0.65, 0, 0.35, 1) forwards; }
-.ev-area { opacity: 0; animation: ev-in 0.8s ease-out 0.9s forwards; }
-.ev-hot { opacity: 0; animation: ev-in 0.5s ease-out 1.05s forwards; }
-.ev-mark { opacity: 0; animation: ev-in 0.3s ease-out 1.15s forwards; }
-.ev-ping { transform-box: fill-box; transform-origin: center; animation: ev-ping 1.6s ease-out 1.2s infinite; opacity: 0; }
-@media (prefers-reduced-motion: reduce) {
-  .ev-draw { animation: none; stroke-dashoffset: 0; }
-  .ev-area, .ev-mark, .ev-hot { animation: none; opacity: 1; }
-  .ev-ping { display: none; }
 }
