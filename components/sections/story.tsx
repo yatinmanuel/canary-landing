@@ -476,7 +476,7 @@ const FAQ: { id: string; q: string; a: string }[] = [
 
 export function Faq() {
   return (
-    <section id="faq" className="scroll-mt-20 bg-background py-28 lg:py-36">
+    <section id="faq" className="scroll-mt-20 bg-background-alt py-28 lg:py-36">
       <div className={`${container} grid gap-12 lg:grid-cols-[minmax(0,4fr)_minmax(0,8fr)]`}>
         <div>
           <h2 className={`${heading} max-w-[420px]`}>Questions owners ask</h2>
@@ -501,7 +501,7 @@ export function Faq() {
 
 export function Closing() {
   return (
-    <section className="relative overflow-hidden bg-background-alt py-32 lg:py-44">
+    <section className="relative overflow-hidden bg-background py-32 lg:py-44">
       <div className={`${container} relative flex flex-col items-center text-center`}>
         <h2 className={`${heading} max-w-[720px]`}>Be first when Canary opens up</h2>
         <p className="mt-6 max-w-[520px] text-[17px] leading-[1.6] text-muted-foreground">We&apos;re bringing on a small number of fleets first. Tell us about yours, and we&apos;ll be in touch.</p>

@@ -9,10 +9,10 @@ const columns = [
   {
     title: "Product",
     links: [
-      { title: "How it works", href: "/#how" },
-      { title: "What it catches", href: "/#events" },
-      { title: "Replay", href: "/#replay" },
       { title: "Who it’s for", href: "/#who" },
+      { title: "What it catches", href: "/#events" },
+      { title: "How it works", href: "/#how" },
+      { title: "Replay", href: "/#replay" },
       { title: "FAQ", href: "/#faq" },
     ],
   },
@@ -46,7 +46,7 @@ function Legal({ className }: { className: string }) {
    moves to the end, just above the wordmark. */
 export default function Footer() {
   return (
-    <footer className="relative overflow-hidden bg-background">
+    <footer className="relative overflow-hidden border-t border-border bg-background">
       <div className={`${container} grid grid-cols-2 gap-x-6 gap-y-9 pb-[88px] pt-6 sm:pb-[136px] sm:pt-8 lg:grid-cols-[minmax(0,1.3fr)_repeat(3,minmax(0,1fr))] lg:gap-10`}>
         <div className="col-span-2 flex flex-col justify-between gap-10 lg:col-span-1 lg:min-h-[268px]">
           <Canary className="h-auto w-10 fill-foreground" />

@@ -11,10 +11,10 @@ import { mailto } from "@/lib/site";
 import { WaitlistButton } from "@/components/waitlist/waitlist";
 
 const LINKS = [
-  { title: "Replay", href: "/#replay" },
-  { title: "How it works", href: "/#how" },
-  { title: "What it catches", href: "/#events" },
   { title: "Who it\u2019s for", href: "/#who" },
+  { title: "What it catches", href: "/#events" },
+  { title: "How it works", href: "/#how" },
+  { title: "Replay", href: "/#replay" },
   { title: "FAQ", href: "/#faq" },
   { title: "Vision", href: "/vision" },
 ];
