@@ -3,6 +3,7 @@ import Image from "next/image";
 import { ContactLink } from "@/components/basic/contact-link";
 import { BrandStrip } from "@/components/basic/brands";
 import { container } from "@/components/basic/primitives";
+import { WaitlistButton } from "@/components/waitlist/waitlist";
 
 
 export function BasicHero() {
@@ -60,7 +61,8 @@ export function BasicHero() {
               </p>
             </div>
 
-            <div className="flex items-center">
+            <div className="flex flex-wrap items-center gap-3">
+              <WaitlistButton from="hero" className="!rounded-full focus-visible:ring-offset-[#0c0a09]" />
               <ContactLink tone="onDark" label="Get in touch" />
             </div>
           </div>

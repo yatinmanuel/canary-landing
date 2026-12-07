@@ -5,6 +5,7 @@ import "./globals.css";
 import { ThemeProvider } from "@/components/theme-provider";
 import BasicHeader from "@/components/basic/header";
 import Footer from "@/components/footer";
+import { WaitlistProvider } from "@/components/waitlist/waitlist";
 import { pageMetadata, site } from "@/lib/site";
 
 export const metadata: Metadata = {
@@ -35,11 +36,13 @@ export default function RootLayout({
           >
             Skip to content
           </a>
-          <BasicHeader />
-          <main id="main" className="flex-grow">
-            {children}
-          </main>
-          <Footer />
+          <WaitlistProvider>
+            <BasicHeader />
+            <main id="main" className="flex-grow">
+              {children}
+            </main>
+            <Footer />
+          </WaitlistProvider>
         </ThemeProvider>
       </body>
     </html>

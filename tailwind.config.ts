@@ -15,6 +15,7 @@ export default {
   ],
   theme: {
   	extend: {
+  		boxShadow: { dialog: 'var(--shadow-dialog)' },
   		fontFamily: {
   			sans: ['"Neue Haas Grotesk Display"', 'Helvetica Neue', 'Arial', 'sans-serif'],
   			mono: ['"IBM Plex Mono"', 'ui-monospace', 'SF Mono', 'Menlo', 'monospace'],
@@ -34,7 +35,8 @@ export default {
   			},
   			primary: {
   				DEFAULT: 'hsl(var(--primary))',
-  				foreground: 'hsl(var(--primary-foreground))'
+  				foreground: 'hsl(var(--primary-foreground))',
+  				ink: 'hsl(var(--primary-ink))'
   			},
   			secondary: {
   				DEFAULT: 'hsl(var(--secondary))',

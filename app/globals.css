@@ -32,6 +32,13 @@
   --canary-pink: #ff0049;
   --stealth-grey: #cdcbcb;
   --ghost-black: #0c0a09;
+  /* The waitlist dialog's shadow and scrim; softer on the light canvas. */
+  --shadow-dialog: 0 16px 48px -24px rgb(0 0 0 / 0.28);
+  --overlay: rgb(12 10 9 / 0.45);
+}
+.dark {
+  --shadow-dialog: 0 16px 48px -24px rgb(0 0 0 / 0.7);
+  --overlay: rgb(0 0 0 / 0.6);
 }
 
 body {
@@ -52,6 +59,7 @@ body {
 
     --primary: 342.8 100% 50%;
     --primary-foreground: 0 0% 100%;
+    --primary-ink: 343 100% 40%;
 
     --secondary: 30 6.7% 94.1%;
     --secondary-foreground: 20 14.3% 4.1%;
@@ -90,6 +98,7 @@ body {
 
     --primary: 342.8 100% 50%;
     --primary-foreground: 0 0% 100%;
+    --primary-ink: 342.8 100% 50%;
 
     --secondary: 48 8.2% 12%;
     --secondary-foreground: 0 0% 98%;
@@ -287,3 +296,12 @@ body {
 @media (prefers-reduced-motion: reduce) {
   .canary-can-glow { animation: none; }
 }
+
+/* A scrollbar that stays visible (macOS hides overlay scrollbars until you scroll),
+   thin and in the border colour. Used by the waitlist's questions step. */
+.scroll-visible { scrollbar-width: thin; scrollbar-color: hsl(var(--muted-foreground) / 0.45) transparent; scrollbar-gutter: stable; }
+.scroll-visible::-webkit-scrollbar { width: 10px; }
+.scroll-visible::-webkit-scrollbar-track { background: transparent; }
+.scroll-visible::-webkit-scrollbar-button { display: none; }
+.scroll-visible::-webkit-scrollbar-thumb { background: hsl(var(--muted-foreground) / 0.45); border-radius: 999px; border: 3px solid hsl(var(--card)); }
+.scroll-visible::-webkit-scrollbar-thumb:hover { background: hsl(var(--muted-foreground) / 0.7); }

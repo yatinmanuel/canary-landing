@@ -1,0 +1,85 @@
+import { NextResponse, type NextRequest } from "next/server"
+
+import { FROM, ResendError, config, confirmEmail, confirmLink, consentRecord, detailsToken, rejoinEmail, resend } from "@/lib/waitlist"
+
+/* Waitlist signups → Resend (see lib/waitlist.ts). The key never reaches the
+   browser. Joining the waitlist takes effect at once; the optional Canary Newsletter
+   box sends a confirm link, and a failure there never fails the signup. Someone
+   who unsubscribed from everything gets a confirm link instead of being
+   re-subscribed. Every signup stores a consent record. */
+
+const SIZES = ["1-5", "6-20", "21-100", "100+"] as const
+const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/
+const hits = new Map<string, number[]>() // per-IP, per server instance: a speed bump, not a wall
+
+const fail = (status: number, error: string) => NextResponse.json({ ok: false, error }, { status })
+
+export async function POST(req: NextRequest) {
+  const cfg = config()
+  if (!cfg) return fail(503, "The waitlist isn't open yet. Email us instead.")
+
+  const ip = req.headers.get("x-forwarded-for")?.split(",")[0]?.trim() ?? "unknown"
+  const now = Date.now()
+  const recent = (hits.get(ip) ?? []).filter((t) => now - t < 10 * 60_000)
+  if (recent.length >= 5) return fail(429, "Too many tries. Give it a few minutes.")
+  hits.set(ip, [...recent, now])
+
+  let b: Record<string, unknown>
+  try { b = await req.json() } catch { return fail(400, "Something went wrong. Try again.") }
+  // Honeypot: people never see this field; bots fill it. Pretend it worked.
+  if (typeof b.website === "string" && b.website) return NextResponse.json({ ok: true })
+
+  const email = String(b.email ?? "").trim().toLowerCase()
+  const organization = String(b.organization ?? "").trim()
+  const fleetSize = String(b.fleetSize ?? "")
+  if (!EMAIL.test(email) || email.length > 254) return fail(400, "Enter a valid email address.")
+  if (organization.length < 2 || organization.length > 120) return fail(400, "Enter your organization's name.")
+  if (fleetSize && !SIZES.includes(fleetSize as (typeof SIZES)[number])) return fail(400, "Pick a fleet size.")
+  if (b.agree !== true) return fail(400, "Tick the box to agree to the Terms and Privacy Policy.")
+
+  const properties = { organization, fleet_size: fleetSize || "Not given", ...consentRecord() }
+  const who = encodeURIComponent(email)
+  const send = (subject: string, kind: string, mail: { html: string; text: string }) =>
+    resend(cfg.key, "POST", "/emails", { from: FROM, to: [email], subject, ...mail, tags: [{ name: "kind", value: kind }] })
+
+  try {
+    let existing: { unsubscribed?: boolean } | null = null
+    try { existing = await resend(cfg.key, "GET", `/contacts/${who}`) } catch (e) {
+      if (!(e instanceof ResendError && e.status === 404)) throw e
+    }
+    if (existing?.unsubscribed) {
+      // They unsubscribed before. Only a click on the emailed link brings them back.
+      try {
+        const purpose = b.newsletter === true ? "wn" : "w"
+        await send("Confirm you want to rejoin the Canary waitlist", "waitlist_rejoin", rejoinEmail(confirmLink(cfg.secret, email, purpose), purpose === "wn"))
+        return NextResponse.json({ ok: true, rejoin: "sent" })
+      } catch (e) {
+        console.error("waitlist: rejoin email failed", (e as Error).message)
+        return NextResponse.json({ ok: true, rejoin: "failed" })
+      }
+    }
+    if (existing) {
+      // Already subscribed: signing up again updates their details and consent record.
+      await resend(cfg.key, "PATCH", `/contacts/${who}`, { properties })
+      await resend(cfg.key, "POST", `/contacts/${who}/segments/${encodeURIComponent(cfg.segment)}`).catch(() => {}) // already in it
+    } else {
+      await resend(cfg.key, "POST", "/contacts", { email, unsubscribed: false, properties, segments: [{ id: cfg.segment }] })
+    }
+  } catch (e) {
+    console.error("waitlist: Resend request failed", (e as Error).message)
+    return fail(502, "Couldn't add you right now. Try again in a minute.")
+  }
+
+  let newsletter: "no" | "sent" | "failed" = "no"
+  if (b.newsletter === true) {
+    try {
+      await send("Confirm your Canary Newsletter subscription", "newsletter_confirm", confirmEmail(confirmLink(cfg.secret, email, "n")))
+      newsletter = "sent"
+    } catch (e) {
+      // Most likely the free plan's 100-a-day cap. The waitlist signup above still stands.
+      console.error("waitlist: Newsletter confirm email failed", (e as Error).message)
+      newsletter = "failed"
+    }
+  }
+  return NextResponse.json({ ok: true, newsletter, details: detailsToken(cfg.secret, email) })
+}
