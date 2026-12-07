@@ -82,7 +82,7 @@ function BrandMark({ brand }: { brand: Brand }) {
     <img
       src={brand.logo}
       alt={brand.name}
-      className="h-[26px] w-auto max-w-[96px] shrink-0 object-contain opacity-60 invert sm:h-[30px] sm:max-w-[110px]"
+      className="h-[26px] w-auto max-w-[96px] shrink-0 object-contain opacity-75 invert sm:h-[30px] sm:max-w-[110px]"
     />
   );
 }
@@ -92,7 +92,7 @@ function BrandMark({ brand }: { brand: Brand }) {
 export function BrandStrip() {
   return (
     <div className="flex flex-col items-center gap-5">
-      <p className="text-center text-[11.5px] font-medium uppercase tracking-[0.14em] text-white/55">
+      <p className="text-balance text-center text-[13px] font-medium text-white/70">
         Works with most cars built since 2009
       </p>
       <div
