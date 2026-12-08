@@ -226,50 +226,6 @@ body {
   .canary-word-out { display: none; }
 }
 
-/* Footer brand signature. The wordmark is real outlines — /canary-wordmark.svg,
-   generated from the Neue Haas Medium wordmark cut — used as a mask, with a
-   fixed-pitch line hatch showing through it. Both the wrapper and the mark size
-   off one vw-based width, so the mark's proportions are identical at every
-   viewport. (The old version scaled font-size fluidly against a container whose
-   height stepped at breakpoints, which is what made the 'y' drift on resize.)
-   The bottom fade lives in the SVG's own alpha gradient. */
-.canary-signature-wrap {
-  /* The wordmark is sized off the footer's own width (not vw, which includes the
-     scrollbar), capped at 1458px, so it runs edge to edge with no letter clipped:
-     the SVG's viewBox is the ink's own bounds, 'c' to 'y'. It was 102.5vw, which
-     cut the 'y' into a 'v' at the right edge. */
-  display: flex;
-  justify-content: center;
-  overflow: hidden;
-}
-.canary-signature {
-  --wm-w: min(100%, 1458px);
-  --wm-aspect: 4.1065; /* 2854 x 695, the corrected-spacing wordmark */
-  /* How much of the mark shows. 1 = the whole word, the 'y' tail included (the SVG
-     fades it out); below 1 a negative bottom margin (a % of the width, so it scales
-     with the mark) lets the wrap's overflow cut the rest off. At 0.82 the tail was
-     cut and the 'y' read as a 'v'. */
-  --wm-crop: 1;
-  display: block;
-  flex: none;
-  width: var(--wm-w);
-  aspect-ratio: var(--wm-aspect);
-  margin-bottom: calc(var(--wm-w) / var(--wm-aspect) * (var(--wm-crop) - 1));
-  background-image: repeating-linear-gradient(
-    to bottom,
-    var(--canary-pink) 0px,
-    var(--canary-pink) 2px,
-    transparent 2px,
-    transparent 6px
-  );
-  -webkit-mask-image: url("/canary-wordmark.svg");
-  mask-image: url("/canary-wordmark.svg");
-  -webkit-mask-size: 100% 100%;
-  mask-size: 100% 100%;
-  -webkit-mask-repeat: no-repeat;
-  mask-repeat: no-repeat;
-}
-
 /* Hero CAN-data field: a soft radial mask drifts across the glow layer, lighting
    whichever characters fall inside it. Masking (rather than repainting spans)
    keeps this on the compositor — no per-frame React work. */

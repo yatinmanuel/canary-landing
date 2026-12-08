@@ -26,7 +26,7 @@ function ThemeToggle({ className }: { className: string }) {
     <button
       type="button"
       onClick={() => setTheme(dark ? "light" : "dark")}
-      aria-label={dark ? "Switch to light mode" : "Switch to dark mode"}
+      aria-label={!mounted ? "Switch theme" : dark ? "Switch to light mode" : "Switch to dark mode"}
       className={`grid h-11 w-11 place-items-center sm:h-9 sm:w-9 rounded-full transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary ${className}`}
     >
       {/* resolvedTheme is unknown on the server; render the icon after mount so
@@ -87,7 +87,7 @@ export default function BasicHeader() {
 
         <div className="flex items-center gap-2 sm:gap-3">
           <ThemeToggle className={muted} />
-          <WaitlistButton from="header" className="!h-11 !rounded-full !px-4 !text-[13px] sm:!h-9" />
+          <WaitlistButton from="header" className="!px-3.5 !text-[13px] sm:!h-9" />
         </div>
       </div>
     </header>

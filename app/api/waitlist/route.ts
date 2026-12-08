@@ -34,10 +34,10 @@ export async function POST(req: NextRequest) {
   const fleetSize = String(b.fleetSize ?? "")
   if (!EMAIL.test(email) || email.length > 254) return fail(400, "Enter a valid email address.")
   if (organization.length < 2 || organization.length > 120) return fail(400, "Enter your organization's name.")
-  if (fleetSize && !SIZES.includes(fleetSize as (typeof SIZES)[number])) return fail(400, "Pick a fleet size.")
+  if (!SIZES.includes(fleetSize as (typeof SIZES)[number])) return fail(400, "Pick how many cars are in your fleet.")
   if (b.agree !== true) return fail(400, "Tick the box to agree to the Terms and Privacy Policy.")
 
-  const properties = { organization, fleet_size: fleetSize || "Not given", ...consentRecord() }
+  const properties = { organization, fleet_size: fleetSize, ...consentRecord() }
   const who = encodeURIComponent(email)
   const send = (subject: string, kind: string, mail: { html: string; text: string }) =>
     resend(cfg.key, "POST", "/emails", { from: FROM, to: [email], subject, ...mail, tags: [{ name: "kind", value: kind }] })

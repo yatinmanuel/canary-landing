@@ -92,8 +92,8 @@ const sections: LegalSection[] = [
         <p>{b("Information you give us")}</p>
         <ul>
           <li>
-            {b("Waitlist and newsletter.")} Email address, organization, fleet size, any
-            optional answers about your fleet, and whether you asked for and confirmed the
+            {b("Waitlist and newsletter.")} Email address, organization, fleet size, your
+            answers about your fleet (including anything you type in), and whether you asked for and confirmed the
             Canary Newsletter.
           </li>
           <li>

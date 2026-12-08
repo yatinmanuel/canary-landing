@@ -25,7 +25,7 @@ export function SheetContent({ className, children, ...props }: React.ComponentP
       >
         <span aria-hidden className="mx-auto mb-5 h-1 w-10 shrink-0 rounded-full bg-border" />
         {children}
-        <SheetPrimitive.Close className="absolute right-4 top-4 grid size-11 place-items-center rounded-xl text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+        <SheetPrimitive.Close className="absolute right-4 top-6 grid size-11 place-items-center rounded-[10px] border border-border text-muted-foreground transition-colors hover:border-foreground/25 hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
           <XIcon className="size-5" />
           <span className="sr-only">Close</span>
         </SheetPrimitive.Close>

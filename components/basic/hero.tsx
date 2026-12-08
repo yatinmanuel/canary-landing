@@ -62,8 +62,8 @@ export function BasicHero() {
             </div>
 
             <div className="flex flex-wrap items-center gap-3">
-              <WaitlistButton from="hero" className="!rounded-full focus-visible:ring-offset-[#0c0a09]" />
-              <ContactLink tone="onDark" label="Get in touch" />
+              <WaitlistButton from="hero" arrow className="!bg-white !text-[#0c0a09] focus-visible:ring-offset-[#0c0a09]" />
+              <ContactLink tone="outlineDark" label="Get in touch" />
             </div>
           </div>
         </div>
