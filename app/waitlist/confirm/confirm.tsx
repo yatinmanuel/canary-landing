@@ -4,9 +4,10 @@ import Link from "next/link"
 import { useEffect, useState } from "react"
 
 import { PageHeader, container } from "@/components/basic/primitives"
+import { site } from "@/lib/site"
 
 const button =
-  "inline-flex h-[46px] items-center rounded-full bg-primary px-6 text-[13.5px] font-medium text-primary-foreground transition-colors hover:bg-primary/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+  "inline-flex h-11 items-center rounded-[8px] bg-primary px-4 text-[14px] font-medium sm:h-10 text-primary-foreground transition-colors hover:bg-primary/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background"
 
 /* Confirms on arrival (a person's browser runs this; link scanners mostly
    don't), with a button as the fallback if that request fails. */
@@ -38,16 +39,16 @@ export function Confirm({ p, e, t, s }: { p: string; e: string; t: string; s: st
       <>
         <PageHeader
           title={purpose === "n" ? "You’re subscribed to the Canary Newsletter." : purpose === "wn" ? "You’re back on the waitlist, with the Canary Newsletter." : "You’re back on the waitlist."}
-          lede="Thanks for confirming. You can reply to any of our emails to reach us, and unsubscribe from any of them."
+          lede={`Thanks for confirming. Every email from us has a link to leave the waitlist, and you can reach us at ${site.email}.`}
         />
-        <div className={`${container} pb-32`}><Link href="/" className={button}>Back to home</Link></div>
+        <div className={`${container} pb-20 lg:pb-16`}><Link href="/" className={button}>Back to home</Link></div>
       </>
     )
   if (state === "failed")
     return (
       <>
         <PageHeader title="That didn’t work." lede={error} />
-        <div className={`${container} pb-32`}><button type="button" onClick={run} className={button}>Try again</button></div>
+        <div className={`${container} pb-20 lg:pb-16`}><button type="button" onClick={run} className={button}>Try again</button></div>
       </>
     )
   return <PageHeader title="Confirming…" lede="One moment." />

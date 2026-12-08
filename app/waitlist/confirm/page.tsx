@@ -8,5 +8,6 @@ const one = (v: string | string[] | undefined) => (Array.isArray(v) ? v[0] : v) 
 
 export default async function Page({ searchParams }: { searchParams: Promise<Record<string, string | string[] | undefined>> }) {
   const q = await searchParams
-  return <Confirm p={one(q.p)} e={one(q.e)} t={one(q.t)} s={one(q.s)} />
+  // Most of the screen, content centred, with the top of the footer just peeking in.
+  return <div className="flex min-h-[calc(100svh-10rem)] flex-col justify-center"><Confirm p={one(q.p)} e={one(q.e)} t={one(q.t)} s={one(q.s)} /></div>
 }

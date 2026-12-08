@@ -17,7 +17,7 @@ export async function POST(req: NextRequest) {
   const link = checkLink(cfg.secret, String(b.p ?? ""), String(b.e ?? ""), String(b.t ?? ""), String(b.s ?? ""))
   if (!link) return fail(400, "That link has expired or doesn't look right. Fill in the waitlist form again and we'll send a new one.")
   const { email, purpose } = link
-  if (purpose === "d") return fail(400, "That link doesn't look right.")
+  if (purpose === "d" || purpose === "u") return fail(400, "That link doesn't look right.") // u goes to /api/waitlist/leave
   const now = new Date()
   try {
     const who = encodeURIComponent(email)

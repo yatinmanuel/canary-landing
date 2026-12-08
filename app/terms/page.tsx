@@ -93,8 +93,8 @@ const sections: LegalSection[] = [
           By joining, you agree that we can email you about early access and Canary updates,
           and contact you with questions about your fleet. We use what you tell us to plan
           Canary and decide who to bring on first, as described in our {privacy}. We send the
-          Canary Newsletter only if you ask for it and confirm by email. Every email has an
-          unsubscribe link, and you can ask us at {email} to remove you from the waitlist.
+          Canary Newsletter only if you ask for it and confirm by email. Every waitlist email has a
+          link to leave the waitlist, and you can also ask us at {email} to remove you.
         </p>
       </>
     ),

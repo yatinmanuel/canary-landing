@@ -1,12 +1,14 @@
 "use client"
 
 import Link from "next/link"
-import { createContext, useCallback, useContext, useRef, useState, useSyncExternalStore, type ReactNode, type UIEvent } from "react"
+import { createContext, useCallback, useContext, useRef, useState, type ReactNode, type UIEvent } from "react"
 import { ArrowLeftIcon, ArrowRightIcon, CheckIcon, ChevronDownIcon, LoaderIcon } from "lucide-react"
 
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/components/ui/dialog"
 import { SheetContent } from "@/components/ui/sheet"
 import { track } from "@/components/analytics/posthog"
+import { LeaveDialog } from "@/components/waitlist/leave-dialog"
+import { usePhone } from "@/components/waitlist/use-phone"
 import { cn } from "@/lib/utils"
 import { INTERESTS, OTHER, OTHER_MAX, USES, VEHICLES } from "@/lib/waitlist-options"
 
@@ -19,13 +21,6 @@ import { INTERESTS, OTHER, OTHER_MAX, USES, VEHICLES } from "@/lib/waitlist-opti
    optional second step asks a few questions about the fleet; vehicles and uses
    are required, Back returns to step 1 refilled, and the answers are saved with a signed token from the signup. */
 
-// Phones get the sheet. Read on the client only; the server renders the dialog.
-const PHONE = "(max-width: 639px)"
-const usePhone = () => useSyncExternalStore(
-  (cb) => { const m = window.matchMedia(PHONE); m.addEventListener("change", cb); return () => m.removeEventListener("change", cb) },
-  () => window.matchMedia(PHONE).matches,
-  () => false,
-)
 
 const Ctx = createContext<(from: string) => void>(() => {})
 const SIZES = [
@@ -315,6 +310,7 @@ export function WaitlistProvider({ children }: { children: ReactNode }) {
           </div>
         </Content>
       </Dialog>
+      <LeaveDialog />
     </Ctx.Provider>
   )
 }

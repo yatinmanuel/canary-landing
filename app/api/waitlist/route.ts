@@ -1,6 +1,6 @@
 import { NextResponse, type NextRequest } from "next/server"
 
-import { FROM, ResendError, config, confirmEmail, confirmLink, consentRecord, detailsToken, rejoinEmail, resend } from "@/lib/waitlist"
+import { FROM, ResendError, config, confirmEmail, confirmLink, consentRecord, detailsToken, leaveLink, rejoinEmail, resend, welcomeEmail } from "@/lib/waitlist"
 
 /* Waitlist signups → Resend (see lib/waitlist.ts). The key never reaches the
    browser. Joining the waitlist takes effect at once; the optional Canary Newsletter
@@ -42,6 +42,7 @@ export async function POST(req: NextRequest) {
   const send = (subject: string, kind: string, mail: { html: string; text: string }) =>
     resend(cfg.key, "POST", "/emails", { from: FROM, to: [email], subject, ...mail, tags: [{ name: "kind", value: kind }] })
 
+  let created = false // a brand-new contact, as opposed to someone already on the list
   try {
     let existing: { unsubscribed?: boolean } | null = null
     try { existing = await resend(cfg.key, "GET", `/contacts/${who}`) } catch (e) {
@@ -64,6 +65,7 @@ export async function POST(req: NextRequest) {
       await resend(cfg.key, "POST", `/contacts/${who}/segments/${encodeURIComponent(cfg.segment)}`).catch(() => {}) // already in it
     } else {
       await resend(cfg.key, "POST", "/contacts", { email, unsubscribed: false, properties, segments: [{ id: cfg.segment }] })
+      created = true
     }
   } catch (e) {
     console.error("waitlist: Resend request failed", (e as Error).message)
@@ -73,13 +75,19 @@ export async function POST(req: NextRequest) {
   let newsletter: "no" | "sent" | "failed" = "no"
   if (b.newsletter === true) {
     try {
-      await send("Confirm your Canary Newsletter subscription", "newsletter_confirm", confirmEmail(confirmLink(cfg.secret, email, "n")))
+      await send("Confirm your Canary Newsletter subscription", "newsletter_confirm", confirmEmail(confirmLink(cfg.secret, email, "n"), leaveLink(cfg.secret, email)))
       newsletter = "sent"
     } catch (e) {
       // Most likely the free plan's 100-a-day cap. The waitlist signup above still stands.
       console.error("waitlist: Newsletter confirm email failed", (e as Error).message)
       newsletter = "failed"
     }
+  }
+  // New signups who didn't ask for the newsletter get a one-time "you're on the waitlist" email
+  // (the newsletter confirm already says so). Updating your details again sends nothing.
+  if (created && b.newsletter !== true) {
+    await send("You're on the Canary waitlist", "waitlist_welcome", welcomeEmail(organization, leaveLink(cfg.secret, email)))
+      .catch((e) => console.error("waitlist: welcome email failed", (e as Error).message)) // the signup still stands
   }
   return NextResponse.json({ ok: true, newsletter, details: detailsToken(cfg.secret, email) })
 }
