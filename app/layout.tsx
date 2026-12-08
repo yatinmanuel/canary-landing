@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import React from "react";
+import { Analytics } from "@/components/analytics/posthog";
 
 import "./globals.css";
 import { ThemeProvider } from "@/components/theme-provider";
@@ -43,6 +44,7 @@ export default function RootLayout({
             </main>
             <Footer />
           </WaitlistProvider>
+          <Analytics />
         </ThemeProvider>
       </body>
     </html>

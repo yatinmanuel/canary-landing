@@ -6,11 +6,12 @@ import { CheckIcon, LoaderIcon } from "lucide-react"
 
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/components/ui/dialog"
 import { SheetContent } from "@/components/ui/sheet"
+import { track } from "@/components/analytics/posthog"
 import { cn } from "@/lib/utils"
 import { INTERESTS, USES, VEHICLES } from "@/lib/waitlist-options"
 
 /* The waitlist lives in one dialog for the whole page; any WaitlistButton
-   opens it. (`from` names the button, for analytics once the site has them.)
+   opens it. (`from` names the button, sent to analytics.)
    A centred dialog on wider screens, a bottom sheet on phones. Clicking outside
    never closes it, and once something is typed, X or Esc asks before throwing
    it away, so a stray tap can't lose a half-filled form.
@@ -40,6 +41,7 @@ export function WaitlistProvider({ children }: { children: ReactNode }) {
   const [open, setOpen] = useState(false)
   const [state, setState] = useState<"idle" | "sending" | "details" | "saving" | "done">("idle")
   const [token, setToken] = useState<{ e: string; t: string; s: string } | null>(null) // lets step 2 save answers
+  const [from, setFrom] = useState("")
   const [answers, setAnswers] = useState<Record<"vehicles" | "uses" | "interests", string[]>>({ vehicles: [], uses: [], interests: [] })
   const [error, setError] = useState<string | null>(null)
   const [size, setSize] = useState("")
@@ -65,7 +67,8 @@ export function WaitlistProvider({ children }: { children: ReactNode }) {
   }
 
   const show = (where: string) => {
-    void where; setError(null); setOpen(true)
+    setFrom(where); setError(null); setOpen(true)
+    track("waitlist_opened", { from: where })
   }
 
   async function submit(e: React.FormEvent<HTMLFormElement>) {
@@ -80,6 +83,7 @@ export function WaitlistProvider({ children }: { children: ReactNode }) {
       })
       const j = await r.json().catch(() => ({}))
       if (!r.ok || !j.ok) { setError(j.error ?? "Couldn't add you right now. Try again in a minute."); setState("idle"); return }
+      track("waitlist_submitted", { from, fleet_size: size || "not_given", newsletter: j.newsletter ?? "no", rejoin: j.rejoin || "no" })
       setNotes(j.newsletter ?? "no"); setRejoin(j.rejoin ?? ""); setToken(j.details ?? null)
       setState(j.details ? "details" : "done")
     } catch {
@@ -108,6 +112,7 @@ export function WaitlistProvider({ children }: { children: ReactNode }) {
       })
       const j = await r.json().catch(() => ({}))
       if (!r.ok || !j.ok) { setError(j.error ?? "Couldn't save your answers. Try again, or skip."); setState("details"); return }
+      track("waitlist_details_saved", { vehicles: answers.vehicles.length, uses: answers.uses.length, interests: answers.interests.length, note: note.length > 0 })
       setState("done")
     } catch {
       setError("You seem to be offline. Try again, or skip."); setState("details")
@@ -173,7 +178,7 @@ export function WaitlistProvider({ children }: { children: ReactNode }) {
                 </div>
                 <p aria-live="polite" className="min-h-0 pt-3 text-[14px] text-primary-ink empty:hidden">{error ?? ""}</p>
                 <div className="flex shrink-0 items-center gap-2 pt-4 sm:justify-end">
-                  <button type="button" onClick={() => setState("done")}
+                  <button type="button" onClick={() => { track("waitlist_details_skipped"); setState("done") }}
                     className="h-12 shrink-0 rounded-[10px] border border-input px-5 text-[15px] text-muted-foreground transition-colors hover:border-foreground/25 hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary sm:h-11">Skip for now</button>
                   <button type="submit" disabled={state === "saving"}
                     className="inline-flex h-12 flex-1 items-center justify-center gap-2 rounded-[10px] bg-primary px-6 text-[15px] font-medium text-primary-foreground transition-opacity hover:opacity-90 disabled:opacity-60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-card sm:h-11 sm:flex-none">
