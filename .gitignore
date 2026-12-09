@@ -140,3 +140,12 @@ public/models/
 /*.png
 .hallmark/
 .claude/
+
+# graphify: commit graph.json, GRAPH_REPORT.md and manifest.json; the rest is
+# machine-local or regenerable (graph.html is rebuilt by `graphify update .`).
+graphify-out/cache/
+graphify-out/graph.html
+graphify-out/.graphify_*
+graphify-out/cost.json
+graphify-out/.needs_update
+graphify-out/20*/
