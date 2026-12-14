@@ -1,16 +1,16 @@
-# Graph Report - canary-landing  (2026-12-09)
+# Graph Report - canary-landing-email-templates  (2026-12-14)
 
 ## Corpus Check
-- 49 files · ~71,505 words
+- 51 files · ~69,592 words
 - Verdict: corpus is large enough that graph structure adds value.
 
 ## Summary
-- 249 nodes · 385 edges · 20 communities (15 shown, 5 thin omitted)
+- 255 nodes · 397 edges · 20 communities (15 shown, 5 thin omitted)
 - Extraction: 100% EXTRACTED · 0% INFERRED · 0% AMBIGUOUS
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `7a00b487`
+- Built from commit: `51b8e71b`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -36,7 +36,7 @@
 ## God Nodes (most connected - your core abstractions)
 1. `compilerOptions` - 16 edges
 2. `cn()` - 14 edges
-3. `POST()` - 11 edges
+3. `POST()` - 12 edges
 4. `site` - 11 edges
 5. `config()` - 9 edges
 6. `resend()` - 9 edges
@@ -63,8 +63,8 @@
 ## Communities (20 total, 5 thin omitted)
 
 ### Community 0 - "waitlist.ts"
-Cohesion: 0.17
-Nodes (26): fail(), POST(), fail(), POST(), fail(), hits, POST(), SIZES (+18 more)
+Cohesion: 0.14
+Nodes (30): fail(), POST(), fail(), POST(), fail(), hits, POST(), SIZES (+22 more)
 
 ### Community 1 - "compilerOptions"
 Cohesion: 0.07
@@ -72,7 +72,7 @@ Nodes (29): ./*, dom, dom.iterable, esnext, .next/dev/types/**/*.ts, next-env.d.
 
 ### Community 2 - "waitlist.tsx"
 Cohesion: 0.17
-Nodes (18): metadata, viewport, Analytics(), track(), ThemeProvider(), DialogContent(), DialogDescription(), DialogTitle() (+10 more)
+Nodes (19): metadata, viewport, Analytics(), track(), ThemeProvider(), DialogContent(), DialogDescription(), DialogTitle() (+11 more)
 
 ### Community 3 - "hero.tsx"
 Cohesion: 0.11
@@ -95,8 +95,8 @@ Cohesion: 0.11
 Nodes (17): aliases, components, hooks, lib, ui, utils, iconLibrary, rsc (+9 more)
 
 ### Community 8 - "header.tsx"
-Cohesion: 0.17
-Nodes (5): CanaryWordmarkText(), links, Signature(), Canary(), WaitlistButton()
+Cohesion: 0.18
+Nodes (4): CanaryWordmarkText(), links, Signature(), Canary()
 
 ### Community 9 - "route.ts"
 Cohesion: 0.43
@@ -111,7 +111,7 @@ Cohesion: 0.67
 Nodes (3): api(), seg, topic()
 
 ## Knowledge Gaps
-- **90 isolated node(s):** `SIZES`, `hits`, `metadata`, `viewport`, `metadata` (+85 more)
+- **91 isolated node(s):** `SIZES`, `hits`, `metadata`, `viewport`, `metadata` (+86 more)
   These have ≤1 connection - possible missing edges or undocumented components.
 - **5 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
@@ -119,16 +119,16 @@ Nodes (3): api(), seg, topic()
 _Questions this graph is uniquely positioned to answer:_
 
 - **Why does `site` connect `site.ts` to `header.tsx`, `waitlist.ts`, `waitlist.tsx`, `hero.tsx`?**
-  _High betweenness centrality (0.061) - this node is a cross-community bridge._
+  _High betweenness centrality (0.065) - this node is a cross-community bridge._
 - **Why does `dependencies` connect `dependencies` to `devDependencies`?**
-  _High betweenness centrality (0.020) - this node is a cross-community bridge._
+  _High betweenness centrality (0.019) - this node is a cross-community bridge._
 - **What connects `SIZES`, `hits`, `metadata` to the rest of the system?**
-  _90 weakly-connected nodes found - possible documentation gaps or missing edges._
+  _91 weakly-connected nodes found - possible documentation gaps or missing edges._
+- **Should `waitlist.ts` be split into smaller, more focused modules?**
+  _Cohesion score 0.13663663663663664 - nodes in this community are weakly interconnected._
 - **Should `compilerOptions` be split into smaller, more focused modules?**
   _Cohesion score 0.06666666666666667 - nodes in this community are weakly interconnected._
 - **Should `hero.tsx` be split into smaller, more focused modules?**
   _Cohesion score 0.1076923076923077 - nodes in this community are weakly interconnected._
 - **Should `devDependencies` be split into smaller, more focused modules?**
   _Cohesion score 0.07692307692307693 - nodes in this community are weakly interconnected._
-- **Should `site.ts` be split into smaller, more focused modules?**
-  _Cohesion score 0.12681159420289856 - nodes in this community are weakly interconnected._
