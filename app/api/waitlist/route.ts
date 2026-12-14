@@ -1,5 +1,6 @@
 import { NextResponse, type NextRequest } from "next/server"
 
+import { sendManaged, type ManagedKey } from "@/lib/managed-mail"
 import { FROM, ResendError, config, confirmEmail, confirmLink, consentRecord, detailsToken, leaveLink, rejoinEmail, resend, welcomeEmail } from "@/lib/waitlist"
 
 /* Waitlist signups → Resend (see lib/waitlist.ts). The key never reaches the
@@ -39,8 +40,11 @@ export async function POST(req: NextRequest) {
 
   const properties = { organization, fleet_size: fleetSize, ...consentRecord() }
   const who = encodeURIComponent(email)
-  const send = (subject: string, kind: string, mail: { html: string; text: string }) =>
-    resend(cfg.key, "POST", "/emails", { from: FROM, to: [email], subject, ...mail, tags: [{ name: "kind", value: kind }] })
+  // Canary's backend sends the published template (lib/managed-mail.ts); this site's own copy through Resend is the fallback.
+  const send = async (subject: string, kind: string, mail: { html: string; text: string }, managed: { key: ManagedKey; values: Record<string, string> }) => {
+    if (await sendManaged(managed.key, email, managed.values)) return
+    await resend(cfg.key, "POST", "/emails", { from: FROM, to: [email], subject, ...mail, tags: [{ name: "kind", value: kind }] })
+  }
 
   let created = false // a brand-new contact, as opposed to someone already on the list
   try {
@@ -52,7 +56,9 @@ export async function POST(req: NextRequest) {
       // They unsubscribed before. Only a click on the emailed link brings them back.
       try {
         const purpose = b.newsletter === true ? "wn" : "w"
-        await send("Confirm you want to rejoin the Canary waitlist", "waitlist_rejoin", rejoinEmail(confirmLink(cfg.secret, email, purpose), purpose === "wn"))
+        const link = confirmLink(cfg.secret, email, purpose)
+        await send("Confirm you want to rejoin the Canary waitlist", "waitlist_rejoin", rejoinEmail(link, purpose === "wn"),
+          { key: "landing.waitlist_rejoin", values: { confirm_link: link, newsletter: purpose === "wn" ? "yes" : "" } })
         return NextResponse.json({ ok: true, rejoin: "sent" })
       } catch (e) {
         console.error("waitlist: rejoin email failed", (e as Error).message)
@@ -75,7 +81,9 @@ export async function POST(req: NextRequest) {
   let newsletter: "no" | "sent" | "failed" = "no"
   if (b.newsletter === true) {
     try {
-      await send("Confirm your Canary Newsletter subscription", "newsletter_confirm", confirmEmail(confirmLink(cfg.secret, email, "n"), leaveLink(cfg.secret, email)))
+      const link = confirmLink(cfg.secret, email, "n"), leave = leaveLink(cfg.secret, email)
+      await send("Confirm your Canary Newsletter subscription", "newsletter_confirm", confirmEmail(link, leave),
+        { key: "landing.newsletter_confirm", values: { confirm_link: link, leave_link: leave } })
       newsletter = "sent"
     } catch (e) {
       // Most likely the free plan's 100-a-day cap. The waitlist signup above still stands.
@@ -86,7 +94,9 @@ export async function POST(req: NextRequest) {
   // New signups who didn't ask for the newsletter get a one-time "you're on the waitlist" email
   // (the newsletter confirm already says so). Updating your details again sends nothing.
   if (created && b.newsletter !== true) {
-    await send("You're on the Canary waitlist", "waitlist_welcome", welcomeEmail(organization, leaveLink(cfg.secret, email)))
+    const leave = leaveLink(cfg.secret, email)
+    await send("You're on the Canary waitlist", "waitlist_welcome", welcomeEmail(organization, leave),
+      { key: "landing.waitlist_welcome", values: { organization, leave_link: leave } })
       .catch((e) => console.error("waitlist: welcome email failed", (e as Error).message)) // the signup still stands
   }
   return NextResponse.json({ ok: true, newsletter, details: detailsToken(cfg.secret, email) })

@@ -22,7 +22,8 @@ import { site } from "@/lib/site"
    to confirm they want back in, and only that puts them back on the list.
 
    Env: RESEND_API_KEY (a Full access key: it manages contacts, not just sends), RESEND_WAITLIST_SEGMENT_ID, RESEND_NOTES_TOPIC_ID,
-   WAITLIST_SECRET (any long random string), optional EMAIL_FROM, EMAIL_ASSET_URL and
+   WAITLIST_SECRET (any long random string), optional LANDING_MAIL_URL + LANDING_MAIL_TOKEN (Canary backend
+   sends the published templates; lib/managed-mail.ts), optional EMAIL_FROM, EMAIL_ASSET_URL and
    EMAIL_POSTAL_ADDRESS (shown in the footer; required by CAN-SPAM in marketing email). One-time
    setup of the segment, topics and contact properties: scripts/resend-setup.mjs. */
 
